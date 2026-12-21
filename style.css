@@ -126,6 +126,7 @@ html[lang^="zh"] .intro h2{white-space:pre-line;font-size:clamp(24px,3.4vw,49px)
  .effect-tabs{gap:7px}.effect-tabs button{font-size:12px;padding:8px}
  .feature-grid{grid-template-columns:1fr;gap:9px;margin-top:28px}.feature-card h3,.more-card h3{margin-top:13px}.feature-card,.more-card{padding:20px}
  .footer-links{grid-template-columns:1fr}
- .footer-bottom{flex-direction:column;gap:3px}
+ .footer-bottom{flex-direction:row;align-items:center;gap:8px;font-size:10px;letter-spacing:.02em}
+ .footer-bottom span{white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button-primary,.button-secondary,.effect-tabs button{transition:none}}

@@ -114,6 +114,7 @@ let renderer, effectStarted = performance.now(), visible = true, lastDraw = 0;
 let typeTimer = 0, typeIndex = 0;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let effectAutoTimer;
+const previewPixelRatio = () => Math.min(devicePixelRatio || 1, 1.5);
 
 function applyLocale() {
   const copy = translations[locale];
@@ -166,8 +167,15 @@ function renderEffectCopy() {
 function resizeEffect() {
   if (!renderer) return;
   const rect = stage.getBoundingClientRect();
-  renderer.resize(rect.width, rect.height, devicePixelRatio || 1);
-  renderer.draw(reduceMotion ? 4 : (performance.now() - effectStarted) / 1000);
+  renderer.resize(rect.width, rect.height, previewPixelRatio());
+  if (visible && !document.hidden) renderer.draw(reduceMotion ? 4 : (performance.now() - effectStarted) / 1000);
+}
+function scheduleEffectAdvance() {
+  if (reduceMotion) return;
+  effectAutoTimer = setTimeout(() => {
+    if (document.hidden || !visible) scheduleEffectAdvance();
+    else selectEffect(activeEffect + 1);
+  }, 11000);
 }
 function selectEffect(index) {
   clearTimeout(effectAutoTimer);
@@ -183,10 +191,7 @@ function selectEffect(index) {
   stage.classList.toggle("effect-unavailable", !renderer);
   renderEffectCopy();
   resizeEffect();
-  if (!reduceMotion) effectAutoTimer = setTimeout(() => {
-    if (document.hidden || !visible) { selectEffect(activeEffect); return; }
-    selectEffect(activeEffect + 1);
-  }, 11000);
+  scheduleEffectAdvance();
 }
 document.getElementById("effect-prev").addEventListener("click", () => selectEffect(activeEffect - 1));
 document.getElementById("effect-next").addEventListener("click", () => selectEffect(activeEffect + 1));
@@ -201,9 +206,13 @@ document.getElementById("language-select").addEventListener("change", event => {
 });
 if ("ResizeObserver" in window) new ResizeObserver(resizeEffect).observe(stage);
 else window.addEventListener("resize", resizeEffect);
-if ("IntersectionObserver" in window) new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }, {rootMargin:"120px"}).observe(stage);
+if ("IntersectionObserver" in window) new IntersectionObserver(entries => {
+  const wasVisible = visible;
+  visible = entries[0].isIntersecting;
+  if (visible && !wasVisible) resizeEffect();
+}, {rootMargin:"120px"}).observe(stage);
 function effectFrame(now) {
-  if (visible && !document.hidden && now - lastDraw > 1000 / 30) {
+  if (visible && !document.hidden && now - lastDraw > 1000 / 24) {
     renderer?.draw((now - effectStarted) / 1000);
     lastDraw = now;
   }
@@ -245,7 +254,7 @@ document.getElementById("resonance-button").addEventListener("click", () => { au
   document.getElementById("hero-title").classList.add("sr-only");
   const word = "MuseCue";
   const glowColor = "#ffb4ae";
-  let W = 1, H = 1, dpr = 1, fontSize = 100, positions = [], start = performance.now();
+  let W = 1, H = 1, dpr = 1, fontSize = 100, positions = [], start = performance.now(), titleVisible = true;
   const rnd = (a,b) => {
     let v = (Math.imul(a|0,374761393)+Math.imul(b|0,668265263)+1442695041)|0;
     v = Math.imul(v^(v>>>13),1274126177);
@@ -253,7 +262,7 @@ document.getElementById("resonance-button").addEventListener("click", () => { au
   };
   function resize() {
     const rect = cv.getBoundingClientRect();
-    W = rect.width; H = rect.height; dpr = Math.min(devicePixelRatio||1,2);
+    W = rect.width; H = rect.height; dpr = Math.min(devicePixelRatio||1,1.5);
     cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
     fontSize = Math.min(H*.56, W*.21);
     ctx.font = '700 ' + fontSize + 'px "EB Garamond Title", Georgia, serif';
@@ -290,11 +299,12 @@ document.getElementById("resonance-button").addEventListener("click", () => { au
   }
   if ("ResizeObserver" in window) new ResizeObserver(resize).observe(cv);
   else window.addEventListener("resize",resize);
+  if ("IntersectionObserver" in window) new IntersectionObserver(entries => { titleVisible = entries[0].isIntersecting; }).observe(cv);
   resize();
   if (document.fonts) document.fonts.load('700 64px "EB Garamond Title"').then(resize);
   if (!reduceMotion) {
     let last = 0;
-    function frame(now) { if (now-last>1000/30) {draw(now);last=now;} requestAnimationFrame(frame); }
+    function frame(now) { if (titleVisible && !document.hidden && now-last>1000/24) {draw(now);last=now;} requestAnimationFrame(frame); }
     requestAnimationFrame(frame);
   }
 })();
