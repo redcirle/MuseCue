@@ -135,6 +135,7 @@ function applyLocale() {
   document.getElementById("effect-tabs").setAttribute("aria-label", copy.chooseScene);
   renderTabs();
   renderEffectCopy();
+  reserveEffectCopyHeights();
   restartTypewriter();
 }
 function renderTabs() {
@@ -164,6 +165,26 @@ function renderEffectCopy() {
   document.getElementById("effect-progress-bar").style.transform = "translateX(" + activeEffect * 100 + "%)";
   [...tabs.children].forEach((button,index) => button.setAttribute("aria-selected", index === activeEffect ? "true" : "false"));
 }
+function reserveEffectCopyHeights() {
+  const effects = translations[locale].effects;
+  for (const [id, part] of [["effect-title", 0], ["effect-deck", 1], ["effect-detail", 2]]) {
+    const el = document.getElementById(id);
+    const current = el.textContent;
+    el.style.minHeight = "0px";
+    let tallest = 0;
+    for (const effect of effects) {
+      el.textContent = effect[part];
+      tallest = Math.max(tallest, el.getBoundingClientRect().height);
+    }
+    el.textContent = current;
+    el.style.minHeight = Math.ceil(tallest) + "px";
+  }
+}
+let copyMeasureFrame = 0;
+window.addEventListener("resize", () => {
+  cancelAnimationFrame(copyMeasureFrame);
+  copyMeasureFrame = requestAnimationFrame(reserveEffectCopyHeights);
+});
 function resizeEffect() {
   if (!renderer) return;
   const rect = stage.getBoundingClientRect();
@@ -222,6 +243,7 @@ selectEffect(activeEffect);
 applyLocale();
 if (!reduceMotion) requestAnimationFrame(effectFrame);
 if (document.fonts) document.fonts.load('16px "EB Garamond Halloween"').then(() => { if (activeEffect === 2) resizeEffect(); });
+if (document.fonts) document.fonts.ready.then(reserveEffectCopyHeights);
 
 function restartTypewriter() {
   clearTimeout(typeTimer);
