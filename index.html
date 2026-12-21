@@ -1,101 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <base href="./">
-  <title>MuseCue Teleprompter | 小丑猫提词板</title>
-  
-  <link rel="canonical" href="https://musecue.vip/">
-  <link rel="alternate" hreflang="en" href="https://musecue.vip/">
-  <link rel="alternate" hreflang="ja" href="https://musecue.vip/ja/">
-  <link rel="alternate" hreflang="ko" href="https://musecue.vip/ko/">
-  <link rel="alternate" hreflang="zh-Hans" href="https://musecue.vip/zh-hans/">
-  <link rel="alternate" hreflang="zh-Hant" href="https://musecue.vip/zh-hant/">
-  <link rel="alternate" hreflang="x-default" href="https://musecue.vip/">
-  <meta name="description" content="MuseCue, the Little Jester Cat teleprompter: themed wallpapers and animated effects for your words. 小丑猫提词板 · 小丑貓提詞板 · 小丑猫プロンプター · 뮤즈큐.">
-  <meta name="keywords" content="MuseCue, Little Jester Cat teleprompter, 小丑猫提词板, 小丑貓提詞板, 小丑猫プロンプター, 뮤즈큐, teleprompter, テレプロンプター, 텔레프롬프터">
-  <meta property="og:title" content="MuseCue | 小丑猫提词板">
-  <meta property="og:description" content="This Cue, made out of a wild thought, arrives for you. Explore MuseCue themes and animated effects.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://musecue.vip/">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://musecue.vip/images/slide_prompter_app.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MuseCue","alternateName":["小丑猫提词板","小丑貓提詞板","小丑猫プロンプター","뮤즈큐"],"applicationCategory":"UtilitiesApplication","operatingSystem":"iOS","description":"A teleprompter with themed wallpapers and animated effects."}</script>
-
-  <link rel="stylesheet" href="style.css?v=40" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MuseCue Teleprompter | 小丑猫提词板</title>
+<meta name="description" content="MuseCue is an iPhone teleprompter for lyrics, live speaking, video and study. Import LRC lyrics, choose four scrolling modes, create animated cue boards and share them.">
+<meta name="keywords" content="MuseCue, 小丑猫提词板, 小丑貓提詞板, 小丑猫プロンプター, teleprompter, LRC lyrics teleprompter, テレプロンプター, 텔레프롬프터">
+<link rel="canonical" href="https://musecue.vip/" id="canonical-url">
+<link rel="alternate" hreflang="en" href="https://musecue.vip/">
+<link rel="alternate" hreflang="ja" href="https://musecue.vip/?lang=ja">
+<link rel="alternate" hreflang="ko" href="https://musecue.vip/?lang=ko">
+<link rel="alternate" hreflang="zh-Hans" href="https://musecue.vip/?lang=zh-Hans">
+<link rel="alternate" hreflang="zh-Hant" href="https://musecue.vip/?lang=zh-Hant">
+<link rel="alternate" hreflang="x-default" href="https://musecue.vip/">
+<meta property="og:title" content="MuseCue | 小丑猫提词板">
+<meta property="og:description" content="This Cue, made out of a wild thought, arrives for you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://musecue.vip/" id="og-url">
+<meta property="og:image" content="https://musecue.vip/images/slide_prompter_app.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0b13">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MuseCue","alternateName":["小丑猫提词板","小丑貓提詞板","小丑猫プロンプター"],"applicationCategory":"UtilitiesApplication","operatingSystem":"iOS","url":"https://musecue.vip/","image":"https://musecue.vip/images/icon-iOS.png","downloadUrl":"https://apps.apple.com/cn/app/%E5%B0%8F%E4%B8%91%E7%8C%AB%E6%8F%90%E8%AF%8D%E6%9D%BF/id6811907182","description":"An iPhone teleprompter with LRC lyrics, four scrolling modes, animated backgrounds, and shareable cue boards."}</script>
+<link rel="stylesheet" href="style.css?v=53">
+<script src="halloween.js?v=3" defer></script>
+<script src="christmas.js?v=1" defer></script>
+<script src="features.js?v=2" defer></script>
+<script src="script.js?v=53" defer></script>
 </head>
 <body>
-  <div style="display: flex; flex-direction: column; min-height: 100vh; width: 100%;">
-    <div class="language-control">
-      <label for="language-select" class="sr-only">Language / 语言 / 言語 / 언어</label>
-      <select id="language-select" aria-label="Language / 语言 / 言語 / 언어">
-        <option value="en">English</option>
-        <option value="ja">日本語</option>
-        <option value="ko">한국어</option>
-        <option value="zh-Hans">简体中文</option>
-        <option value="zh-Hant">繁體中文</option>
-      </select>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="MuseCue home"><img class="brand-icon" src="images/icon-iOS.png" alt=""><span data-i18n="appName">MuseCue</span></a>
+  <nav class="header-nav" aria-label="Main navigation"><a href="#about" data-i18n="navAbout">About</a><a href="#effects" data-i18n="navEffects">Effects</a><a class="nav-download app-store-badge" href="https://apps.apple.com/cn/app/%E5%B0%8F%E4%B8%91%E7%8C%AB%E6%8F%90%E8%AF%8D%E6%9D%BF/id6811907182" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><img src="images/Download.png" alt="Download on the App Store"></a></nav>
+  <label class="language-control"><span class="sr-only">Language</span><select id="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option></select></label>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-ambient" aria-hidden="true"></div>
+    <p class="eyebrow" data-i18n="heroEyebrow">WORDS, IN THEIR OWN LIGHT</p>
+    <h1 id="hero-title" class="sr-only">MuseCue</h1>
+    <canvas id="neon-title" aria-hidden="true"></canvas>
+    <p class="tagline" id="tagline" data-full-text="This Cue, made out of a wild thought, arrives for you." aria-label="This Cue, made out of a wild thought, arrives for you."><span id="tagline-text" aria-hidden="true"></span></p>
+    <div class="hero-actions"><a class="button-primary" href="https://apps.apple.com/cn/app/%E5%B0%8F%E4%B8%91%E7%8C%AB%E6%8F%90%E8%AF%8D%E6%9D%BF/id6811907182" target="_blank" rel="noopener noreferrer"><span data-i18n="downloadApp">Download on the App Store</span><span aria-hidden="true">↗</span></a><a class="button-secondary" href="#effects"><span data-i18n="exploreEffects">Explore effects</span><span aria-hidden="true">↓</span></a><button class="resonance-button" type="button" id="resonance-button">This Cue <span aria-hidden="true">♫</span></button></div>
+    <p class="hero-footnote" data-i18n="heroFootnote">Your On-Camera Teleprompter</p>
+  </section>
+  <section class="intro section-wrap" id="about" aria-labelledby="intro-title">
+    <div class="intro-heading"><p class="section-kicker"><span class="section-line"></span><span data-i18n="introKicker">MEET MUSECUE / 01</span></p><div class="app-identity"><img src="images/icon-iOS.png" alt=""><span data-i18n="appName">MuseCue</span></div><h2 id="intro-title" data-i18n="introTitle">Keep your words in sight. Speak with confidence on camera.</h2></div>
+    <div class="intro-body"><p data-i18n="introBody">Write your script, set your pace, and read with confidence. Turn the screen behind your words into a scene that feels like you.</p><div class="intro-facts"><span data-i18n="factOne">Teleprompter for iPhone</span><span data-i18n="factTwo">Animated theme backgrounds</span><span data-i18n="factThree">Made for your moment</span></div></div>
+  </section>
+  <section class="use-cases section-wrap" id="use-cases" aria-labelledby="use-cases-title"><p class="section-kicker"><span class="section-line"></span><span data-i18n="usesKicker">MADE FOR YOUR MOMENTS / 02</span></p><h2 id="use-cases-title" data-i18n="usesTitle">From rehearsal to the real take.</h2><p class="section-lead" data-i18n="usesLead">One cue board can meet you wherever words matter.</p><div class="feature-grid use-grid"><article class="feature-card"><span class="feature-number">01</span><h3 data-i18n="useSongTitle">Song performance</h3><p data-i18n="useSongBody">Import LRC lyrics, keep them in your lyric library, and let each line follow its original timing.</p></article><article class="feature-card"><span class="feature-number">02</span><h3 data-i18n="useLiveTitle">Live speaking</h3><p data-i18n="useLiveBody">Keep product points, offers and answers within view as your script moves at your chosen pace.</p></article><article class="feature-card"><span class="feature-number">03</span><h3 data-i18n="useVideoTitle">Video recording</h3><p data-i18n="useVideoBody">Bring scripts into Vlogs, interviews and shoots without losing your place in the story.</p></article><article class="feature-card"><span class="feature-number">04</span><h3 data-i18n="useStudyTitle">Learning in small moments</h3><p data-i18n="useStudyBody">Save what you want to remember, read it in a calm space, or listen with Read Aloud＊.</p></article></div></section>
+  <section class="engines section-wrap" id="engines" aria-labelledby="engines-title"><p class="section-kicker"><span class="section-line"></span><span data-i18n="enginesKicker">FIND YOUR RHYTHM / 03</span></p><div class="section-intro-row"><h2 id="engines-title" data-i18n="enginesTitle">Four ways to move with your words.</h2><p class="section-lead" data-i18n="enginesLead">Choose the scrolling engine that fits the way you speak, sing or study.</p></div><div class="feature-grid engine-grid"><article class="feature-card"><span class="feature-number">01</span><h3 data-i18n="engineSteadyTitle">Timed Scroll</h3><p data-i18n="engineSteadyBody">Keep your script moving at the speed you set.</p></article><article class="feature-card"><span class="feature-number">02</span><h3 data-i18n="engineVoiceTitle">Voice Scroll＊</h3><p data-i18n="engineVoiceBody">Your voice activity becomes the signal for the next words.</p></article><article class="feature-card"><span class="feature-number">03</span><h3 data-i18n="engineFollowTitle">Smart Follow＊</h3><p data-i18n="engineFollowBody">Match spoken words to your script and follow your actual reading position.</p></article><article class="feature-card"><span class="feature-number">04</span><h3 data-i18n="engineTimelineTitle">Timeline Scroll</h3><p data-i18n="engineTimelineBody">Read LRC timestamps so lyrics advance line by line with the music.</p></article></div><p class="feature-note" data-i18n="premiumMark">＊ Requires Muse Mode.</p></section>
+  <section class="effects section-wrap" id="effects" aria-labelledby="effects-title">
+    <div class="effects-heading"><p class="section-kicker"><span class="section-line"></span><span data-i18n="effectsKicker">THE SCENE GALLERY / 04</span></p><h2 id="effects-title" data-i18n="effectsTitle">Holiday scenes, tucked into the Fantastic Suitcase.</h2><p data-i18n="effectsLead">Three Halloween worlds and three Christmas worlds, drawn live from the App's animation code. Each visit reveals fresh colors.</p></div>
+    <div class="effect-showcase">
+      <div class="effect-stage-shell"><div class="effect-stage" id="effect-stage"><canvas id="effect-canvas" aria-label="Animated theme preview"></canvas><div class="stage-shade" aria-hidden="true"></div><div class="stage-stamp"><span id="stage-effect-name">Floating Halloween</span></div></div><p class="stage-caption"><span class="live-dot"></span><span data-i18n="livePreview">LIVE PREVIEW</span><span id="palette-name"></span></p></div>
+      <div class="effect-story"><p class="effect-index" id="effect-index">01 / 06</p><p class="effect-season" id="effect-season">HALLOWEEN / 2026</p><h3 id="effect-title">Floating Halloween</h3><p class="effect-deck" id="effect-deck">Pumpkins, ghosts, ribbons and sparks drift through three layers of depth.</p><p class="effect-detail" id="effect-detail">Every object returns with a new shape, size and path after it leaves the frame.</p><div class="effect-divider"></div><div class="effect-select-label" data-i18n="chooseScene">CHOOSE A SCENE</div><div class="effect-tabs" id="effect-tabs" role="tablist" aria-label="Effects"></div><div class="effect-navigation"><button type="button" id="effect-prev" aria-label="Previous effect">←</button><span class="effect-progress"><i id="effect-progress-bar"></i></span><button type="button" id="effect-next" aria-label="Next effect">→</button></div></div>
     </div>
-    
-    <div class="logo">
-      <img src="images/logo.png" alt="LOGO图" />
-    </div>
-
-    <div class="tagline" id="tagline" data-full-text="This Cue, made out of a wild thought, arrives for you." aria-label="This Cue, made out of a wild thought, arrives for you."><span id="tagline-text" aria-hidden="true"></span></div>
-    <h1 class="sr-only">MuseCue Teleprompter</h1>
-
-    <div class="swiper-container">
-      <div class="swiper-wrapper">
-        <div class="swiper-slide prompter-app-slide">
-          <a href="https://apps.apple.com/cn/app/%E5%B0%8F%E4%B8%91%E7%8C%AB%E6%8F%90%E8%AF%8D%E6%9D%BF/id6811907182" id="app-store-link" class="prompter-app-card" aria-label="MuseCue App Store" target="_blank" rel="noopener noreferrer">
-            <img src="images/slide_prompter_app.png" alt="MuseCue 小丑猫提词板 promotional card" />
-            <span class="app-name-sequence" aria-hidden="true">
-              <span class="app-name app-name-musecue" lang="en">MuseCue</span>
-              <span class="app-name" lang="zh-Hans">小丑猫提词板</span>
-              <span class="app-name" lang="zh-Hant">小丑貓提詞板</span>
-              <span class="app-name" lang="ja">小丑猫プロンプター</span>
-              <span class="app-name app-name-musecue" lang="ko">MuseCue</span>
-            </span>
-          </a>
-        </div>
-        <div class="swiper-slide plum-lightning-slide" aria-label="Plum and Violet Lightning">
-          <div class="plum-lightning-card" id="plumLightningCard">
-            <canvas id="plumLightningCanvas" aria-hidden="true"></canvas>
-            <div class="plum-lightning-vignette" aria-hidden="true"></div>
-            <div class="plum-lightning-copy">MuseCue</div>
-          </div>
-        </div>
-        <div class="swiper-slide theme-slide"><div class="theme-card theme-mountain" data-effect="snow"><canvas class="theme-canvas" aria-hidden="true"></canvas><canvas class="particle-canvas" aria-hidden="true"></canvas><div class="theme-copy"><span class="theme-name" data-theme="mountain"></span><span class="theme-name alternate" data-theme="snow"></span></div></div></div>
-        <div class="swiper-slide theme-slide"><div class="theme-card theme-aurora" data-effect="rain"><canvas class="theme-canvas" aria-hidden="true"></canvas><canvas class="particle-canvas" aria-hidden="true"></canvas><div class="theme-copy"><span class="theme-name" data-theme="aurora"></span><span class="theme-name alternate" data-theme="rain"></span></div></div></div>
-        <div class="swiper-slide theme-slide"><div class="theme-card theme-sunset" data-effect="stars"><canvas class="theme-canvas" aria-hidden="true"></canvas><canvas class="particle-canvas" aria-hidden="true"></canvas><div class="theme-copy"><span class="theme-name" data-theme="sunset"></span><span class="theme-name alternate" data-theme="stars"></span></div></div></div>
-        <div class="swiper-slide theme-slide"><div class="theme-card theme-celebrity" data-effect="hearts"><canvas class="theme-canvas" aria-hidden="true"></canvas><canvas class="particle-canvas" aria-hidden="true"></canvas><div class="theme-copy"><span class="theme-name" data-theme="celebrity"></span><span class="theme-name alternate" data-theme="hearts"></span></div></div></div>
-        <div class="swiper-slide theme-slide"><div class="theme-card theme-time" data-effect="snow"><canvas class="theme-canvas" aria-hidden="true"></canvas><canvas class="particle-canvas" aria-hidden="true"></canvas><div class="theme-copy"><span class="theme-name" data-theme="time"></span><span class="theme-name alternate" data-theme="snow"></span></div></div></div>
-        <div class="swiper-slide halloween-slide"><div class="halloween-card" id="halloween-card" aria-label="Halloween 2026"><canvas id="halloween-canvas" aria-hidden="true"></canvas><div class="halloween-copy" data-theme="halloween">Halloween 2026</div></div></div>
-      </div>
-      <div class="swiper-pagination"></div>
-    </div>
-
-    <div class="footer-button-group">
-      <div class="footer-shortcut-card">
-        <a href="https://www.tiktok.com/@musecue" target="_blank" rel="noopener noreferrer" class="footer-button tiktok-button">TikTok</a>
-        <a href="https://www.youtube.com/@MuseCue-y2k" target="_blank" rel="noopener noreferrer" class="footer-button youtube-button">YouTube</a>
-      </div>
-      <div class="footer-shortcut-card">
-        <a href="mailto:hello@joker.red" class="footer-button purple-striped-button">hello@joker.red</a>
-        <a href="https://weibo.com/u/7999616775" target="_blank" rel="noopener noreferrer" class="footer-button weibo-button" data-i18n="weibo">Weibo</a>
-      </div>
-      <div class="footer-shortcut-card">
-        <button type="button" id="resonance-button" class="footer-button resonance-button" >This Cue</button>
-        <audio id="tagline-audio" src="audio/tagline.wav"></audio>
-      </div>
-    </div>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="script.js?v=42"></script>
-  <script src="halloween.js?v=2"></script>
+  </section>
+  <section class="more-features section-wrap" id="more-features"><p class="section-kicker"><span class="section-line"></span><span data-i18n="moreKicker">MAKE IT YOURS / 05</span></p><h2 data-i18n="moreTitle">A cue board with your signature.</h2><div class="more-grid"><article class="more-card"><span class="feature-number">A</span><h3 data-i18n="moreStyleTitle">Build your look</h3><p data-i18n="moreStyleBody">Paste a script and preview it at once. Mix type, colors, static scenes and animated backgrounds until the board feels like yours.</p></article><article class="more-card"><span class="feature-number">B</span><h3 data-i18n="moreGalleryTitle">Your cue gallery</h3><p data-i18n="moreGalleryBody">Browse large cards for every board. Pin, edit, preview a scrolling summary or start a timer from a long press.</p></article><article class="more-card"><span class="feature-number">C</span><h3 data-i18n="moreSeedTitle">Share a seed</h3><p data-i18n="moreSeedBody">Turn a board's words and style into a shareable seed. Someone else can import it and recreate your setup.</p></article></div><div class="feature-rail"><span data-i18n="extraVideo">Video & audio recording</span><span data-i18n="extraMirror">Mirror mode</span><span data-i18n="extraWidget">Timers & widgets</span><span data-i18n="extraWave">Voice activity waveform</span><span data-i18n="extraJump">Swipe to jump</span><span data-i18n="extraPause">Pause & resume</span></div></section>
+  <section class="trust section-wrap" id="privacy"><div><p class="section-kicker"><span class="section-line"></span><span data-i18n="trustKicker">YOUR WORDS, YOUR SPACE / 06</span></p><h2 data-i18n="trustTitle">Private by design.</h2><p data-i18n="trustBody">No account required. Your scripts and settings stay on your device.</p></div><div class="muse-mode"><span data-i18n="museLabel">MUSE MODE</span><h3 data-i18n="museTitle">More room to create.</h3><p data-i18n="museBody">Optional advanced features include voice activated scrolling, smart follow, selected fonts and backgrounds. Muse Mode is a one-time purchase, not a subscription. Features and price are shown in the App.</p></div></section>
+  <section class="closing section-wrap"><p class="section-kicker"><span class="section-line"></span><span data-i18n="closingKicker">YOUR NEXT CUE / 07</span></p><h2 data-i18n="closingTitle">Ready when your words are.</h2><a class="button-primary" href="https://apps.apple.com/cn/app/%E5%B0%8F%E4%B8%91%E7%8C%AB%E6%8F%90%E8%AF%8D%E6%9D%BF/id6811907182" target="_blank" rel="noopener noreferrer"><span data-i18n="downloadApp">Download on the App Store</span><span aria-hidden="true">↗</span></a></section>
+</main>
+<footer class="site-footer"><div class="section-wrap footer-inner"><div class="footer-heading"><p class="section-kicker" data-i18n="footerKicker">MORE SIGNALS</p><h2 data-i18n="footerTitle">Stay in the story.</h2></div><div class="footer-links"><a href="https://www.tiktok.com/@musecue" target="_blank" rel="noopener noreferrer">TikTok <span aria-hidden="true">↗</span></a><a href="https://www.youtube.com/@MuseCue-y2k" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a><a href="https://weibo.com/u/7999616775" target="_blank" rel="noopener noreferrer">Weibo <span aria-hidden="true">↗</span></a><a href="mailto:hello@joker.red">hello@joker.red <span aria-hidden="true">↗</span></a></div><div class="footer-bottom"><span>© 2026 小丑猫</span><span data-i18n="footerNote">A wild thought, made visible.</span></div></div><audio id="tagline-audio" src="audio/tagline.wav" preload="none"></audio></footer>
 </body>
 </html>

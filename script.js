@@ -1,430 +1,292 @@
 const translations = {
-  en: { app: "MuseCue", aurora: "Aurora", sunset: "Before Sunset", plum: "Plum", lightning: "Violet Lightning", mountain: "Emperor’s Landing", snow: "First Snow at World's End", trails: "Star Trails", stars: "Starfield", waves: "Ocean Waves", rain: "Night Rain", celebrity: "Star Girl", hearts: "Floating Hearts", time: "The Chill of Time", halloween: "Halloween 2026", custom: "Your PNG card", weibo: "Weibo", sound: "Hear MuseCue" },
-  ja: { app: "小丑猫プロンプター", aurora: "オーロラ", sunset: "日没前", plum: "プラム", lightning: "紫電", mountain: "千里江山", snow: "天果ての初雪", trails: "星の軌跡", stars: "星空", waves: "海の波", rain: "夜の雨", celebrity: "女性スター", hearts: "漂うハート", time: "時の寒さ", halloween: "2026 ハロウィン", custom: "あなたのPNGカード", weibo: "微博", sound: "MuseCueを聴く" },
-  ko: { app: "MuseCue", aurora: "오로라", sunset: "해지기 전", plum: "플럼", lightning: "보라빛 번개", mountain: "천리강산", snow: "세상 끝의 첫눈", trails: "별 궤적", stars: "별빛 하늘", waves: "파도", rain: "밤비", celebrity: "스타 걸", hearts: "하트 플로트", time: "시간의 추위", halloween: "2026 할로윈", custom: "나만의 PNG 카드", weibo: "웨이보", sound: "MuseCue 듣기" },
-  "zh-Hans": { app: "小丑猫提词板", aurora: "极光", sunset: "日落之前", plum: "李子", lightning: "紫电", mountain: "千里江山", snow: "天涯初雪", trails: "星轨", stars: "星空", waves: "海浪", rain: "夜雨", celebrity: "女明星", hearts: "飘爱心", time: "时间之寒", halloween: "2026 万圣节", custom: "自定义 PNG 卡片", weibo: "微博主页", sound: "聆听 MuseCue" },
-  "zh-Hant": { app: "小丑貓提詞板", aurora: "極光", sunset: "日落之前", plum: "李子", lightning: "紫電", mountain: "千里江山", snow: "天涯初雪", trails: "星軌", stars: "星空", waves: "海浪", rain: "夜雨", celebrity: "女明星", hearts: "飄愛心", time: "時間之寒", halloween: "2026 萬聖節", custom: "自訂 PNG 卡片", weibo: "微博主頁", sound: "聆聽 MuseCue" }
-};
-function getLocale() {
-  const params = new URLSearchParams(location.search);
-  const requested = params.get("lang");
-  let saved = null;
-  try { saved = localStorage.getItem("musecue-language"); } catch (_) {}
-  const route = location.pathname.match(/\/(ja|ko|zh-hans|zh-hant)\/?$/i)?.[1];
-  const languages = requested ? [requested] : route ? [route] : saved ? [saved] : (navigator.languages || [navigator.language]);
-  for (const raw of languages) {
-    const lang = raw.toLowerCase();
-    if (lang.startsWith("ja")) return "ja";
-    if (lang.startsWith("ko")) return "ko";
-    if (lang.startsWith("zh")) return /(?:tw|hk|mo|hant)/.test(lang) ? "zh-Hant" : "zh-Hans";
-    if (lang.startsWith("en")) return "en";
+  en: {
+    title: "MuseCue Teleprompter | Little Jester Cat", description: "MuseCue is a teleprompter with expressive animated backgrounds. Explore three Halloween and three Christmas effects, then make every cue your own.",
+    navAbout:"About",navEffects:"Effects",download:"Download",heroEyebrow:"WORDS, IN THEIR OWN LIGHT",tagline:"This Cue, made out of a wild thought, arrives for you.",downloadApp:"Download on the App Store",exploreEffects:"Explore effects",heroFootnote:"A teleprompter with a little more imagination.",
+    introKicker:"MEET MUSECUE / 01",introTitle:"Keep your words in sight. Speak with confidence on camera.",introBody:"Keep your script near your eyeline and move through it at your own pace. Stay with your message when you speak live or record.",factOne:"Teleprompter for iPhone",factTwo:"Animated theme backgrounds",factThree:"Made for your moment",
+    effectsKicker:"THE SCENE GALLERY / 02",effectsTitle:"Holiday scenes, tucked into the Fantastic Suitcase.",effectsLead:"Three Halloween worlds and three Christmas worlds, drawn live from the App's animation code. Each visit reveals fresh colors.",stageLabel:"APP LIVE PREVIEW",livePreview:"LIVE PREVIEW",chooseScene:"CHOOSE A SCENE",halloweenSeason:"HALLOWEEN / 2026",christmasSeason:"CHRISTMAS / 2026",previous:"Previous effect",next:"Next effect",
+    closingKicker:"YOUR NEXT CUE / 03",closingTitle:"Ready when your words are.",footerKicker:"MORE SIGNALS",footerTitle:"Stay in the story.",footerNote:"A wild thought, made visible.",
+    palettes:{pumpkin:"Pumpkin Night",slime:"Slime Night",blood:"Blood Moon",eve:"Christmas Eve",classic:"Red & Green",warm:"Warm Red",frost:"Frost Blue"},
+    effects:[
+      ["Wandering Jack","Pumpkins, ghosts, ribbons and sparks drift through three layers of depth.","Every object returns with a new shape, size and path after it leaves the frame."],
+      ["Candy Rain","Candy corn, wrapped sweets, lollipops and confetti fall through the night.","Each piece changes color, shape and rhythm when it returns."],
+      ["Emerging Runes","Symbols glow and fade in place, each with its own quiet rhythm.","Greek, Cyrillic and mathematical forms appear, linger and dissolve."],
+      ["Shining Christmas Tree","A tree of moving lights shines beneath layered snowfall.","Tiny lamps circle its branches while the star above it breathes with light."],
+      ["Twinkling Notes","Four strings of lights respond to a playful holiday rhythm.","Color travels from bulb to bulb, with each strand pulsing in time."],
+      ["Fantasy Drift","Hats, rooftops, reindeer, snowmen and elves drift across the scene.","Three layers move at different speeds; new characters appear with every pass."]
+    ]
+  },
+  ja: {
+    title:"小丑猫プロンプター | MuseCue",description:"MuseCueの小丑猫プロンプター。ハロウィン3種とクリスマス3種のアニメーション背景を体験できます。",
+    navAbout:"アプリについて",navEffects:"エフェクト",download:"ダウンロード",heroEyebrow:"言葉に、光を。",tagline:"ひらめきから生まれた、このキューをあなたへ。",downloadApp:"App Storeでダウンロード",exploreEffects:"エフェクトを見る",heroFootnote:"想像力を添えたテレプロンプター。",
+    introKicker:"MUSECUEについて / 01",introTitle:"伝えたい言葉を目線の先に。カメラの前でも、自然に話そう。",introBody:"原稿を目線の近くに表示し、自分のペースで進められます。撮影中もライブ中も、言葉に詰まりにくく。",factOne:"iPhone用プロンプター",factTwo:"動くテーマ背景",factThree:"あなたの瞬間のために",
+    effectsKicker:"シーンギャラリー / 02",effectsTitle:"季節限定のシーンを、ファンタスティック・スーツケースに。",effectsLead:"ハロウィン3種とクリスマス3種。アプリのアニメーションコードを使ったライブプレビューです。訪れるたびに色が変わります。",stageLabel:"アプリのライブプレビュー",livePreview:"ライブプレビュー",chooseScene:"シーンを選ぶ",halloweenSeason:"ハロウィン / 2026",christmasSeason:"クリスマス / 2026",previous:"前のエフェクト",next:"次のエフェクト",
+    closingKicker:"次のキュー / 03",closingTitle:"あなたの言葉を、待っています。",footerKicker:"さらに見る",footerTitle:"この先も、いっしょに。",footerNote:"ひらめきを、目に見える形に。",
+    palettes:{pumpkin:"パンプキンナイト",slime:"スライムナイト",blood:"ブラッドムーン",eve:"クリスマスイブ",classic:"赤と緑",warm:"ウォームレッド",frost:"フロストブルー"},
+    effects:[
+      ["さまようジャック","カボチャ、おばけ、リボン、光が三層の奥行きの中を漂います。","画面の外へ出るたび、形や大きさ、軌道が変わります。"],
+      ["キャンディレイン","キャンディコーン、包み菓子、ロリポップ、紙吹雪が夜空を舞います。","一つひとつが色や形、リズムを変えながら戻ってきます。"],
+      ["浮かぶルーン","記号がそれぞれのリズムで光り、静かに消えていきます。","ギリシャ文字、キリル文字、数学記号が浮かんでは溶けます。"],
+      ["きらめくクリスマスツリー","動く光のツリーが、幾重もの雪の下で輝きます。","小さな灯りが枝を巡り、頂上の星が呼吸するように光ります。"],
+      ["きらめく音符","4本のイルミネーションが楽しい冬のリズムに応えます。","色が電球から電球へ移り、光が拍子に合わせて脈打ちます。"],
+      ["幻想漂流","帽子、屋根、トナカイ、雪だるま、エルフが漂います。","三層が異なる速さで動き、新しいキャラクターが現れます。"]
+    ]
+  },
+  ko: {
+    title:"MuseCue 텔레프롬프터",description:"MuseCue 텔레프롬프터에서 할로윈 3종과 크리스마스 3종의 움직이는 배경을 만나보세요.",
+    navAbout:"앱 소개",navEffects:"효과",download:"다운로드",heroEyebrow:"당신의 말에 빛을",tagline:"작은 상상에서 태어난 이 큐가 당신에게 닿습니다.",downloadApp:"App Store에서 다운로드",exploreEffects:"효과 둘러보기",heroFootnote:"상상력을 더한 텔레프롬프터.",
+    introKicker:"MUSECUE 소개 / 01",introTitle:"할 말을 시선 가까이에. 카메라 앞에서도 막힘없이.",introBody:"대본을 시선 가까이에 띄우고 내 속도에 맞춰 읽으세요. 라이브와 촬영 중에도 말의 흐름을 이어갈 수 있습니다.",factOne:"iPhone 텔레프롬프터",factTwo:"움직이는 테마 배경",factThree:"당신의 순간을 위해",
+    effectsKicker:"장면 갤러리 / 02",effectsTitle:"시즌 한정 장면을 판타스틱 수트케이스에 담았어요.",effectsLead:"할로윈 3종과 크리스마스 3종을 앱의 애니메이션 코드로 실시간 그립니다. 방문할 때마다 새로운 색을 만납니다.",stageLabel:"앱 실시간 미리보기",livePreview:"실시간 미리보기",chooseScene:"장면 선택",halloweenSeason:"할로윈 / 2026",christmasSeason:"크리스마스 / 2026",previous:"이전 효과",next:"다음 효과",
+    closingKicker:"다음 큐 / 03",closingTitle:"당신의 말을 기다리고 있어요.",footerKicker:"더 많은 소식",footerTitle:"이야기를 이어가요.",footerNote:"상상을 눈앞의 장면으로.",
+    palettes:{pumpkin:"호박의 밤",slime:"슬라임의 밤",blood:"블러드 문",eve:"크리스마스이브",classic:"빨강과 초록",warm:"따뜻한 빨강",frost:"서리빛 파랑"},
+    effects:[
+      ["떠도는 잭","호박, 유령, 리본, 빛이 세 겹의 공간을 떠다닙니다.","화면 밖으로 나갈 때마다 모양과 크기, 길이 새로워집니다."],
+      ["사탕비","캔디콘, 포장 사탕, 막대사탕과 색종이가 밤을 수놓습니다.","각 조각은 돌아올 때마다 색과 모양, 리듬이 달라집니다."],
+      ["떠오르는 룬","기호들이 각자의 리듬으로 빛나고 사라집니다.","그리스 문자와 키릴 문자, 수학 기호가 떠올랐다 녹아듭니다."],
+      ["빛나는 크리스마스트리","움직이는 불빛의 트리가 여러 겹의 눈 속에서 빛납니다.","작은 전구가 가지를 돌고 꼭대기 별이 숨 쉬듯 빛납니다."],
+      ["반짝이는 음표","네 줄의 전구가 즐거운 겨울 리듬에 반응합니다.","색이 전구 사이를 흐르고 빛이 박자에 맞춰 반짝입니다."],
+      ["환상의 표류","모자, 지붕, 순록, 눈사람과 요정이 장면을 떠다닙니다.","세 겹의 레이어가 다른 속도로 움직이며 새 캐릭터가 나타납니다."]
+    ]
+  },
+  "zh-Hans": {
+    title:"小丑猫提词板 | MuseCue",description:"小丑猫提词板 MuseCue：探索 3 种万圣节和 3 种圣诞节动态主题背景，让每一次表达都有自己的舞台。",
+    navAbout:"了解 App",navEffects:"背景动效",download:"下载",heroEyebrow:"让每句话，自带光芒",tagline:"This Cue, made out of a wild thought, arrives for you.",downloadApp:"前往 App Store 下载",exploreEffects:"探索动效",heroFootnote:"一款带着想象力的提词板。",
+    introKicker:"认识 MUSECUE / 01",introTitle:"让台词跟随目光，\n镜头前，\n告别忘词卡壳。",introBody:"把想说的话放在视线附近，按自己的节奏向前。直播口播或视频录制时，都能更从容地接上下一句。",factOne:"iPhone 提词器",factTwo:"动态主题背景",factThree:"为你的每次表达而生",
+    effectsKicker:"主题背景展厅 / 02",effectsTitle:"节日限定场景，收纳在神奇手提箱。",effectsLead:"三种万圣节、三种圣诞节背景。直接以 App 的动效代码实时绘制，每次访问都随机呈现不同配色。",stageLabel:"APP 实时预览",livePreview:"实时预览",chooseScene:"选择场景",halloweenSeason:"万圣节 / 2026",christmasSeason:"圣诞节 / 2026",previous:"上一个动效",next:"下一个动效",
+    closingKicker:"下一句台词 / 03",closingTitle:"准备好，让你的文字登场。",footerKicker:"更多入口",footerTitle:"继续关注我们。",footerNote:"让灵感，被看见。",
+    palettes:{pumpkin:"南瓜夜",slime:"毒绿夜",blood:"血月夜",eve:"平安夜",classic:"红绿经典",warm:"暖红",frost:"冰蓝"},
+    effects:[
+      ["流浪杰克","南瓜灯、幽灵、绷带条和星芒，在三层景深里缓缓漂移。","每个元素离开画面后，都会换一种形状、大小与轨迹重新出现。"],
+      ["糖果雨","糖果玉米、包装糖、棒棒糖和彩纸片，从夜空中落下。","每一次回到画面，颜色、形状和翻转节奏都会改变。"],
+      ["符文浮现","符文在背景中忽明忽暗，各自遵循不同的节奏。","希腊字母、西里尔字母与数学符号浮现、停留，然后消散。"],
+      ["闪耀圣诞树","一棵由流动灯点组成的圣诞树，站在层层飘雪里。","小灯绕树旋转，树顶的星星像呼吸一样明灭。"],
+      ["音符闪烁","四排灯泡跟随轻快的节日旋律闪烁。","不同颜色沿灯串传递，光芒随着节拍起伏。"],
+      ["奇幻漂流","圣诞帽、烟囱屋顶、驯鹿、雪人和精灵慢慢漂过。","远中近三层以不同速度移动，离开后又会换新角色。"]
+    ]
+  },
+  "zh-Hant": {
+    title:"小丑貓提詞板 | MuseCue",description:"小丑貓提詞板 MuseCue：探索 3 種萬聖節和 3 種聖誕節動態主題背景，讓每次表達都有自己的舞台。",
+    navAbout:"了解 App",navEffects:"背景動效",download:"下載",heroEyebrow:"讓每句話，自帶光芒",tagline:"This Cue, made out of a wild thought, arrives for you.",downloadApp:"前往 App Store 下載",exploreEffects:"探索動效",heroFootnote:"一款帶著想像力的提詞板。",
+    introKicker:"認識 MUSECUE / 01",introTitle:"讓台詞跟隨目光，\n鏡頭前，\n告別忘詞卡殼。",introBody:"把想說的話放在視線附近，依自己的節奏向前。直播口播或影片錄製時，都能更從容地接上下一句。",factOne:"iPhone 提詞器",factTwo:"動態主題背景",factThree:"為你的每次表達而生",
+    effectsKicker:"主題背景展廳 / 02",effectsTitle:"節日限定場景，收納在神奇手提箱。",effectsLead:"三種萬聖節、三種聖誕節背景。直接以 App 的動效程式碼即時繪製，每次造訪都隨機呈現不同配色。",stageLabel:"APP 即時預覽",livePreview:"即時預覽",chooseScene:"選擇場景",halloweenSeason:"萬聖節 / 2026",christmasSeason:"聖誕節 / 2026",previous:"上一個動效",next:"下一個動效",
+    closingKicker:"下一句台詞 / 03",closingTitle:"準備好，讓你的文字登場。",footerKicker:"更多入口",footerTitle:"繼續關注我們。",footerNote:"讓靈感，被看見。",
+    palettes:{pumpkin:"南瓜夜",slime:"毒綠夜",blood:"血月夜",eve:"平安夜",classic:"紅綠經典",warm:"暖紅",frost:"冰藍"},
+    effects:[
+      ["流浪傑克","南瓜燈、幽靈、繃帶條和星芒，在三層景深裡緩緩漂移。","每個元素離開畫面後，都會換一種形狀、大小與軌跡重新出現。"],
+      ["糖果雨","糖果玉米、包裝糖、棒棒糖和彩紙片，從夜空中落下。","每次回到畫面，顏色、形狀和翻轉節奏都會改變。"],
+      ["符文浮現","符文在背景中忽明忽暗，各自遵循不同的節奏。","希臘字母、西里爾字母與數學符號浮現、停留，然後消散。"],
+      ["閃耀聖誕樹","一棵由流動燈點組成的聖誕樹，站在層層飄雪裡。","小燈繞樹旋轉，樹頂的星星像呼吸一樣明滅。"],
+      ["音符閃爍","四排燈泡跟隨輕快的節日旋律閃爍。","不同顏色沿燈串傳遞，光芒隨著節拍起伏。"],
+      ["奇幻漂流","聖誕帽、煙囪屋頂、馴鹿、雪人和精靈慢慢漂過。","遠中近三層以不同速度移動，離開後又會換新角色。"]
+    ]
   }
+};
+
+for (const language of Object.keys(translations)) Object.assign(translations[language], MuseCueFeatureCopy[language]);
+
+const effectDefs = [
+  {season:"halloween",key:"floating"}, {season:"halloween",key:"candy"}, {season:"halloween",key:"runes"},
+  {season:"christmas",key:0}, {season:"christmas",key:1}, {season:"christmas",key:2}
+];
+const halloweenPalettes = MuseCueHalloween.palettes;
+const christmasPalettes = MuseCueChristmas.palettes;
+const paletteForEffect = effectDefs.map(effect => {
+  const list = effect.season === "halloween" ? halloweenPalettes : christmasPalettes;
+  return list[Math.floor(Math.random() * list.length)];
+});
+const params = new URLSearchParams(location.search);
+function normalizeLocale(value) {
+  const lang = String(value || "").toLowerCase();
+  if (lang.startsWith("ja")) return "ja";
+  if (lang.startsWith("ko")) return "ko";
+  if (lang.startsWith("zh")) return /tw|hk|mo|hant/.test(lang) ? "zh-Hant" : "zh-Hans";
   return "en";
 }
-let locale = getLocale();
-function applyLocale(nextLocale) {
-  locale = translations[nextLocale] ? nextLocale : "en";
+let locale = normalizeLocale(params.get("lang") || (() => { try { return localStorage.getItem("musecue-language"); } catch { return null; } })() || navigator.language);
+let activeEffect = Math.floor(Math.random() * effectDefs.length);
+const stage = document.getElementById("effect-stage");
+const canvas = document.getElementById("effect-canvas");
+const tabs = document.getElementById("effect-tabs");
+let renderer, effectStarted = performance.now(), visible = true, lastDraw = 0;
+let typeTimer = 0, typeIndex = 0;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let effectAutoTimer;
+
+function applyLocale() {
   const copy = translations[locale];
   document.documentElement.lang = locale;
+  document.title = copy.title;
+  document.querySelector('meta[name="description"]').content = copy.description;
+  document.querySelector('meta[property="og:title"]').content = copy.title;
   document.getElementById("language-select").value = locale;
-  document.querySelectorAll("[data-theme]").forEach(el => { el.textContent = copy[el.dataset.theme]; });
-  document.querySelectorAll("[data-i18n]").forEach(el => { if (el.dataset.i18n !== "custom") el.textContent = copy[el.dataset.i18n]; });
-  document.querySelector(".prompter-app-card").setAttribute("aria-label", copy.app);
-  document.getElementById("halloween-card").setAttribute("aria-label", copy.halloween);
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = copy[el.dataset.i18n]; });
+  const tagline = document.getElementById("tagline");
+  tagline.dataset.fullText = copy.tagline;
+  tagline.setAttribute("aria-label", copy.tagline);
+  const url = locale === "en" ? "https://musecue.vip/" : "https://musecue.vip/?lang=" + encodeURIComponent(locale);
+  document.getElementById("canonical-url").href = url;
+  document.getElementById("og-url").content = url;
+  document.getElementById("effect-prev").setAttribute("aria-label", copy.previous);
+  document.getElementById("effect-next").setAttribute("aria-label", copy.next);
+  document.getElementById("effect-tabs").setAttribute("aria-label", copy.chooseScene);
+  renderTabs();
+  renderEffectCopy();
+  restartTypewriter();
 }
-applyLocale(locale);
+function renderTabs() {
+  tabs.innerHTML = "";
+  translations[locale].effects.forEach(([name], index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.role = "tab";
+    button.setAttribute("aria-selected", index === activeEffect ? "true" : "false");
+    button.innerHTML = '<span>' + String(index + 1).padStart(2, "0") + '</span>';
+    button.append(document.createTextNode(name));
+    button.addEventListener("click", () => selectEffect(index));
+    tabs.append(button);
+  });
+}
+function renderEffectCopy() {
+  const copy = translations[locale];
+  const [name, deck, detail] = copy.effects[activeEffect];
+  document.getElementById("effect-index").textContent = String(activeEffect + 1).padStart(2,"0") + " / 06";
+  document.getElementById("effect-season").textContent = activeEffect < 3 ? copy.halloweenSeason : copy.christmasSeason;
+  document.getElementById("effect-title").textContent = name;
+  document.getElementById("effect-deck").textContent = deck;
+  document.getElementById("effect-detail").textContent = detail;
+  document.getElementById("stage-effect-name").textContent = name;
+  document.getElementById("palette-name").textContent = "· " + copy.palettes[paletteForEffect[activeEffect]];
+  document.getElementById("effect-canvas").setAttribute("aria-label", name);
+  document.getElementById("effect-progress-bar").style.transform = "translateX(" + activeEffect * 100 + "%)";
+  [...tabs.children].forEach((button,index) => button.setAttribute("aria-selected", index === activeEffect ? "true" : "false"));
+}
+function resizeEffect() {
+  if (!renderer) return;
+  const rect = stage.getBoundingClientRect();
+  renderer.resize(rect.width, rect.height, devicePixelRatio || 1);
+  renderer.draw(reduceMotion ? 4 : (performance.now() - effectStarted) / 1000);
+}
+function selectEffect(index) {
+  clearTimeout(effectAutoTimer);
+  activeEffect = (index + effectDefs.length) % effectDefs.length;
+  const def = effectDefs[activeEffect];
+  const palette = paletteForEffect[activeEffect];
+  renderer = def.season === "halloween"
+    ? MuseCueHalloween.create(canvas, def.key, palette, (Math.random() * 0xffffffff) >>> 0)
+    : MuseCueChristmas.create(canvas, def.key, palette);
+  effectStarted = performance.now();
+  stage.style.background = renderer.background;
+  renderEffectCopy();
+  resizeEffect();
+  if (!reduceMotion) effectAutoTimer = setTimeout(() => {
+    if (document.hidden || !visible) { selectEffect(activeEffect); return; }
+    selectEffect(activeEffect + 1);
+  }, 11000);
+}
+document.getElementById("effect-prev").addEventListener("click", () => selectEffect(activeEffect - 1));
+document.getElementById("effect-next").addEventListener("click", () => selectEffect(activeEffect + 1));
 document.getElementById("language-select").addEventListener("change", event => {
-  applyLocale(event.target.value);
-  try { localStorage.setItem("musecue-language", locale); } catch (_) {}
-  const route = locale === "en" ? "./" : `${locale.toLowerCase()}/`;
-  window.location.assign(new URL(route, document.baseURI).href);
+  locale = event.target.value;
+  try { localStorage.setItem("musecue-language", locale); } catch {}
+  const url = new URL(location.href);
+  if (locale === "en") url.searchParams.delete("lang");
+  else url.searchParams.set("lang", locale);
+  history.replaceState(null, "", url);
+  applyLocale();
 });
-
-const tagline = document.getElementById("tagline-text");
-const taglineText = "This Cue, made out of a wild thought, arrives for you.";
-let charIndex = 0;
-function typeWriter() {
-  if (charIndex < taglineText.length) {
-    const char = taglineText[charIndex++];
-    tagline.textContent += char;
-    const next = taglineText[charIndex] || "";
-    const delay = char === "," ? 480 : char === "." ? 720 : char === " " ? 260 : next === " " ? 160 : 75;
-    setTimeout(typeWriter, delay);
-  } else {
-    setTimeout(() => { tagline.textContent = ""; charIndex = 0; typeWriter(); }, 3400);
+if ("ResizeObserver" in window) new ResizeObserver(resizeEffect).observe(stage);
+else window.addEventListener("resize", resizeEffect);
+if ("IntersectionObserver" in window) new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }, {rootMargin:"120px"}).observe(stage);
+function effectFrame(now) {
+  if (visible && !document.hidden && now - lastDraw > 1000 / 30) {
+    renderer.draw((now - effectStarted) / 1000);
+    lastDraw = now;
   }
+  if (!reduceMotion) requestAnimationFrame(effectFrame);
 }
-typeWriter();
-new Swiper(".swiper-container", {
-  effect: "coverflow", grabCursor: true, centeredSlides: true, slidesPerView: "auto", loop: true,
-  autoplay: { delay: 3600, disableOnInteraction: false },
-  coverflowEffect: { rotate: 30, stretch: 0, depth: 150, modifier: 1, slideShadows: true },
-  pagination: { el: ".swiper-pagination", clickable: true }
-});
-const audioButton = document.getElementById("resonance-button");
+selectEffect(activeEffect);
+applyLocale();
+if (!reduceMotion) requestAnimationFrame(effectFrame);
+if (document.fonts) document.fonts.load('16px "EB Garamond Halloween"').then(() => { if (activeEffect === 2) resizeEffect(); });
+
+function restartTypewriter() {
+  clearTimeout(typeTimer);
+  typeIndex = 0;
+  const target = document.getElementById("tagline-text");
+  target.textContent = "";
+  const chars = Array.from(translations[locale].tagline);
+  function step() {
+    if (typeIndex >= chars.length) {
+      typeTimer = setTimeout(() => { typeIndex = 0; target.textContent = ""; step(); }, 3200);
+      return;
+    }
+    const char = chars[typeIndex++];
+    target.textContent += char;
+    const delay = /[,.!?。？！、，]/.test(char) ? 440 : char === " " ? 230 : /[a-zA-Z]/.test(char) ? 70 : 115;
+    typeTimer = setTimeout(step, delay);
+  }
+  if (reduceMotion) target.textContent = chars.join("");
+  else step();
+}
 const audio = document.getElementById("tagline-audio");
-audioButton.addEventListener("click", () => { audio.currentTime = 0; audio.play().catch(() => {}); });
-const buttons = [...document.querySelectorAll(".footer-button")];
-let activeButton = null;
-setInterval(() => {
-  if (activeButton) activeButton.classList.remove("auto-hover");
-  activeButton = buttons[Math.floor(Math.random() * buttons.length)];
-  activeButton.classList.add("auto-hover");
-}, 1600);
-/* ===== 李子静态背景 + 紫电动效 ===== */
-(function initPlumLightning() {
-  const canvas = document.getElementById("plumLightningCanvas");
-  const card = document.getElementById("plumLightningCard");
-  if (!canvas || !card) return;
+document.getElementById("resonance-button").addEventListener("click", () => { audio.currentTime = 0; audio.play().catch(() => {}); });
 
-  const ctx = canvas.getContext("2d");
+/* Hero neon: character flicker and layered glow adapted from lightboard-effects 2.html. */
+(() => {
+  const cv = document.getElementById("neon-title");
+  const ctx = cv.getContext("2d");
   if (!ctx) return;
-
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let width = 0;
-  let height = 0;
-  let dpr = 1;
-  let bolt = null;
-  let branches = [];
-  let strikeStart = 0;
-  let nextStrike = performance.now() + 500;
-
-  function resize() {
-    const rect = card.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = Math.max(1, rect.width);
-    height = Math.max(1, rect.height);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  function makeBolt(startX, startY, endX, endY, segments, sway) {
-    const points = [{ x: startX, y: startY }];
-    for (let i = 1; i < segments; i += 1) {
-      const t = i / segments;
-      const envelope = Math.sin(Math.PI * t);
-      points.push({
-        x: startX + (endX - startX) * t + (Math.random() - 0.5) * sway * envelope,
-        y: startY + (endY - startY) * t + (Math.random() - 0.5) * height * 0.025
-      });
-    }
-    points.push({ x: endX, y: endY });
-    return points;
-  }
-
-  function createStrike() {
-    const fromLeft = Math.random() > 0.5;
-    const startX = width * (fromLeft ? Math.random() * 0.34 : 0.66 + Math.random() * 0.34);
-    const endX = width * (0.22 + Math.random() * 0.56);
-    bolt = makeBolt(startX, -height * 0.04, endX, height * 1.04, 19, width * 0.35);
-    branches = [];
-
-    const branchCount = 3 + Math.floor(Math.random() * 4);
-    for (let i = 0; i < branchCount; i += 1) {
-      const index = 3 + Math.floor(Math.random() * (bolt.length - 7));
-      const origin = bolt[index];
-      const direction = Math.random() > 0.5 ? 1 : -1;
-      const branchLength = width * (0.14 + Math.random() * 0.22);
-      branches.push(makeBolt(
-        origin.x,
-        origin.y,
-        origin.x + direction * branchLength,
-        origin.y + height * (0.10 + Math.random() * 0.17),
-        6 + Math.floor(Math.random() * 4),
-        width * 0.12
-      ));
-    }
-    strikeStart = performance.now();
-  }
-
-  function trace(points) {
-    if (!points || points.length < 2) return;
-    ctx.beginPath();
-    ctx.moveTo(points[0].x, points[0].y);
-    for (let i = 1; i < points.length; i += 1) {
-      ctx.lineTo(points[i].x, points[i].y);
-    }
-    ctx.stroke();
-  }
-
-  function drawLayer(points, color, lineWidth, blur, alpha) {
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.strokeStyle = color;
-    ctx.lineWidth = lineWidth;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.shadowColor = color;
-    ctx.shadowBlur = blur;
-    trace(points);
-    ctx.restore();
-  }
-
-  function strikeAlpha(elapsed) {
-    if (elapsed < 55) return 0.14 * (elapsed / 55);
-    if (elapsed < 120) return 0.14 + 0.86 * ((elapsed - 55) / 65);
-    if (elapsed < 245) return 1;
-    if (elapsed < 290) return 1 - 0.58 * ((elapsed - 245) / 45);
-    if (elapsed < 335) return 0.42 + 0.50 * ((elapsed - 290) / 45);
-    if (elapsed < 435) return 0.92;
-    if (elapsed < 760) return 0.92 * (1 - (elapsed - 435) / 325);
-    return 0;
-  }
-
-  function drawStrike(alpha) {
-    if (!bolt || alpha <= 0) return;
-    const sets = [bolt, ...branches];
-    sets.forEach((points, index) => {
-      const scale = index === 0 ? 1 : 0.62;
-      drawLayer(points, "rgba(110, 33, 255, 1)", 9 * scale, 18, alpha * 0.42);
-      drawLayer(points, "rgba(184, 102, 255, 1)", 4.2 * scale, 10, alpha * 0.90);
-      drawLayer(points, "rgba(252, 245, 255, 1)", 1.25 * scale, 4, alpha);
-    });
-  }
-
-  function animate(now) {
-    ctx.clearRect(0, 0, width, height);
-
-    if (now >= nextStrike) {
-      createStrike();
-      nextStrike = now + (reducedMotion ? 6000 : 2200 + Math.random() * 2000);
-    }
-
-    if (strikeStart) {
-      drawStrike(strikeAlpha(now - strikeStart));
-    }
-    window.requestAnimationFrame(animate);
-  }
-
-  resize();
-  if ("ResizeObserver" in window) {
-    new ResizeObserver(resize).observe(card);
-  } else {
-    window.addEventListener("resize", resize);
-  }
-  window.requestAnimationFrame(animate);
-})();
-
-/* Web rendition of the procedural backgrounds in PrompterProceduralBackgrounds.swift. */
-(function initThemeBackgrounds() {
-  const palettes = {
-    mountain: { light: ['#EEF2EA','#CFE0CF','#9FC2B5','#5E9285','#2F5E57','#1F3D42','#E8DCB8','#C9A86A','#3A4A63'], dark: ['#F2ECE4','#E6D3C8','#D9B9B0','#B98F95','#8A6A82','#5C5470','#C9CFC8','#3A3550'] },
-    time: { light: ['#EAF3FA','#F8FBFE','#D6E6F2','#B4CDE0','#8FB0CA','#6A8DAE','#C7D3E0','#7E93AD','#3F5673'], dark: ['#0A1424','#172A42','#25405E','#36587A','#4F7599','#86A9C8','#2A3F5C','#111D33'] },
-    ocean: { light: ['#E7F7F4','#B8E4DD','#72C6C5','#358FA4','#15546E'], dark: ['#071923','#0C3140','#14556A','#23829A','#65B9C4'] }
+  const word = "MuseCue";
+  const glowColor = "#ffb4ae";
+  let W = 1, H = 1, dpr = 1, fontSize = 100, positions = [], start = performance.now();
+  const rnd = (a,b) => {
+    let v = (Math.imul(a|0,374761393)+Math.imul(b|0,668265263)+1442695041)|0;
+    v = Math.imul(v^(v>>>13),1274126177);
+    return ((v^(v>>>16))>>>0)/4294967296;
   };
-  function random(seed) { let state = seed >>> 0; return () => ((state = (Math.imul(state, 1664525) + 1013904223) >>> 0) / 4294967296); }
-  function fill(ctx, color, w, h) { ctx.fillStyle = color; ctx.fillRect(0, 0, w, h); }
-  function drawLayers(ctx, w, h, type, dark) {
-    const config = palettes[type];
-    const colors = config[dark ? 'dark' : 'light'];
-    const rng = random(type === 'mountain' ? 20260918 : type === 'time' ? 20260921 : 7250441);
-    fill(ctx, colors[0], w, h);
-    const count = type === 'ocean' ? 8 : type === 'time' ? 7 : 8;
-    for (let layer = 0; layer < count; layer++) {
-      const ocean = type === 'ocean';
-      const base = ocean ? h * (0.25 + layer * 0.086) + h * (rng() - .5) * .025 : h / count * layer - (type === 'time' ? 52 : 35.15) * .3 + h / count * .5;
-      const amp = ocean ? h * (.024 + layer * .004) * (.62 + rng() * .92) : (type === 'time' ? 52 : 35.15) * (.6 + rng() * .8);
-      const freq = ocean ? .34 + rng() * .31 : .9;
-      const phase = ocean ? rng() * 9 : layer * 1.3 + .918;
-      const points = ocean ? 38 : type === 'time' ? 15 : 13;
-      const path = new Path2D();
-      path.moveTo(0, h); path.lineTo(0, base);
-      let px = 0, py = base;
-      for (let point = 0; point <= points; point++) {
-        const x = w * point / points;
-        const y = base + Math.sin(point * freq + phase) * amp * (ocean ? .82 : .5) + Math.sin(point * (ocean ? .17 : .35) + phase * 1.7) * amp * (ocean ? .46 : .6) + (rng() - .5) * amp * (ocean ? .14 : .25);
-        path.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2); px = x; py = y;
-      }
-      path.lineTo(w, base); path.lineTo(w, h); path.closePath();
-      ctx.globalAlpha = ocean ? .38 + layer * .07 : (type === 'time' ? .58 : .53) * (.6 + rng() * .5);
-      ctx.fillStyle = colors[ocean ? Math.min(Math.floor(layer / 2) + 1, colors.length - 1) : Math.min((layer + Math.floor(rng() * 2.4)) % colors.length, colors.length - 1)];
-      ctx.fill(path); ctx.globalAlpha = 1;
-    }
+  function resize() {
+    const rect = cv.getBoundingClientRect();
+    W = rect.width; H = rect.height; dpr = Math.min(devicePixelRatio||1,2);
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+    fontSize = Math.min(H*.56, W*.21);
+    ctx.font = '700 ' + fontSize + 'px "EB Garamond Title", Georgia, serif';
+    const widths = [...word].map(ch => ctx.measureText(ch).width);
+    const total = widths.reduce((a,b) => a+b,0);
+    const scale = Math.min(1, W*.86/total);
+    fontSize *= scale;
+    ctx.font = '700 ' + fontSize + 'px "EB Garamond Title", Georgia, serif';
+    let x = (W - total*scale)/2;
+    positions = widths.map(width => { const px = x + width*scale/2; x += width*scale; return px; });
+    draw(performance.now());
   }
-  function drawStars(ctx, w, h) {
-    // Direct port of StarTrailProceduralBackground in the iOS project.
-    const gradient = ctx.createLinearGradient(0, 0, w, h);
-    gradient.addColorStop(0, '#050815'); gradient.addColorStop(.5, '#101735'); gradient.addColorStop(1, '#261B45');
-    fill(ctx, gradient, w, h);
-    const cx = w * .12, cy = h * .76, maxRadius = Math.hypot(w, h);
-    for (let index = 0; index < 18; index++) {
-      const radius = maxRadius * (.10 + index * .045);
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius, (-76 + index % 3 * 4) * Math.PI / 180, (18 + index % 5 * 5) * Math.PI / 180, false);
-      ctx.strokeStyle = index % 3 === 0 ? '#E8D8A8' : '#9FC8E8';
-      ctx.globalAlpha = .18 + index % 4 * .055;
-      ctx.lineWidth = index % 4 === 0 ? 1.25 : .7;
-      ctx.stroke();
-    }
-    let seed = 8812023n;
-    const next = () => {
-      seed = (seed * 6364136223846793005n + 1442695040888963407n) & ((1n << 64n) - 1n);
-      return Number(seed >> 11n) / 9007199254740992;
+  function brightness(i,t) {
+    const period = 6.2, cycle = Math.floor(t / period), phase = t % period;
+    const lock = .55 + 1.45 * rnd(i, cycle * 101 + 999);
+    if (phase < lock) return rnd(i, cycle * 1013 + Math.floor(phase * 24)) < .18 + .56 * phase / 2 ? 1 : 0;
+    return 1 + .28 * Math.exp(-(phase-lock)/.12);
+  }
+  function drawChar(ch,x,y,size,color,k) {
+    ctx.font = '700 ' + size + 'px "EB Garamond Title", Georgia, serif';
+    ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineJoin="round";
+    if (k<=.001) {ctx.strokeStyle="#ffffffa8";ctx.lineWidth=1.3;ctx.strokeText(ch,x,y);return;}
+    const shadowOnly = (blur,alpha) => {
+      ctx.save();ctx.shadowColor=color;ctx.shadowBlur=size*blur;ctx.shadowOffsetX=4000;ctx.fillStyle="#000";ctx.globalAlpha=Math.min(1,alpha*k);ctx.fillText(ch,x-4000,y);ctx.restore();
     };
-    for (let index = 0; index < 72; index++) {
-      const diameter = .8 + next() * 2.2;
-      const x = Math.max(0, w - diameter) * next();
-      const y = Math.max(0, h - diameter) * next();
-      ctx.fillStyle = index % 5 === 0 ? '#F2D59B' : '#FFFFFF';
-      ctx.globalAlpha = .38 + next() * .54;
-      ctx.beginPath(); ctx.arc(x + diameter / 2, y + diameter / 2, diameter / 2, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
+    shadowOnly(.9,.7);shadowOnly(.52,.65);shadowOnly(.32,.85);
+    ctx.save();ctx.shadowColor=color;ctx.shadowBlur=size*.12;ctx.strokeStyle=color;ctx.lineWidth=size*.035;ctx.globalAlpha=Math.min(1,k);ctx.strokeText(ch,x,y);ctx.restore();
+    ctx.save();ctx.shadowColor="#fff";ctx.shadowBlur=size*.09;ctx.fillStyle="#fff";ctx.globalAlpha=Math.min(1,k);ctx.fillText(ch,x,y);ctx.restore();
   }
-  function drawAurora(ctx, w, h) {
-    // Port of PrompterBackgroundView .polarAurora in PrompterEngine.swift.
-    const base = ctx.createLinearGradient(0, 0, w, h);
-    base.addColorStop(0, 'rgb(6,13,29)');
-    base.addColorStop(.42, 'rgb(6,34,40)');
-    base.addColorStop(1, 'rgb(22,10,41)');
-    fill(ctx, base, w, h);
-    const green = ctx.createLinearGradient(w * .02, h * .12, w * .82, h * .68);
-    green.addColorStop(0, 'rgba(71,240,168,0)');
-    green.addColorStop(.5, 'rgba(71,240,168,.46)');
-    green.addColorStop(1, 'rgba(71,240,168,0)');
-    fill(ctx, green, w, h);
-    const violet = ctx.createLinearGradient(w * .90, h * .06, w * .28, h * .90);
-    violet.addColorStop(0, 'rgba(125,87,245,0)');
-    violet.addColorStop(.5, 'rgba(125,87,245,.36)');
-    violet.addColorStop(1, 'rgba(125,87,245,0)');
-    fill(ctx, violet, w, h);
+  function draw(now) {
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    const t = reduceMotion ? 4 : (now-start)/1000;
+    [...word].forEach((ch,i)=>drawChar(ch,positions[i],H*.5,fontSize,glowColor,brightness(i,t)));
   }
-  function drawSunset(ctx, w, h) {
-    const base = ctx.createLinearGradient(0, 0, w, h);
-    base.addColorStop(0, '#CD3871'); base.addColorStop(.48, '#D8535A'); base.addColorStop(1, '#EDAC56');
-    fill(ctx, base, w, h);
-    const radius = Math.max(w, h);
-    const glow = (x, y, r, center, edge, alpha, midAlpha = 0) => {
-      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, center);
-      if (edge) g.addColorStop(.52, edge);
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.globalAlpha = alpha; fill(ctx, g, w, h); ctx.globalAlpha = 1;
-    };
-    glow(w * .03, h * .52, radius * .72, '#91386F', '#A63E6B6B', .82);
-    glow(w * .42, h * -.04, radius * .62, '#F02B68', null, .46);
-    glow(w * 1.02, h * .08, radius * .66, '#FF8494', null, .76);
-    glow(w * .55, h * .82, radius * .72, '#EA4D32', null, .54);
-    glow(w * 1.03, h * 1.04, radius * .58, '#FFBC47', null, .82);
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(cv);
+  else window.addEventListener("resize",resize);
+  resize();
+  if (document.fonts) document.fonts.load('700 64px "EB Garamond Title"').then(resize);
+  if (!reduceMotion) {
+    let last = 0;
+    function frame(now) { if (now-last>1000/30) {draw(now);last=now;} requestAnimationFrame(frame); }
+    requestAnimationFrame(frame);
   }
-  function drawCard(canvas) {
-    const card = canvas.parentElement, rect = card.getBoundingClientRect();
-    const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.max(1, rect.width), h = Math.max(1, rect.height);
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    const ctx = canvas.getContext('2d'); if (!ctx) return;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
-    if (card.classList.contains('theme-mountain')) drawLayers(ctx, w, h, 'mountain', dark);
-    if (card.classList.contains('theme-time')) drawLayers(ctx, w, h, 'time', dark);
-    if (card.classList.contains('theme-sunset')) drawSunset(ctx, w, h);
-    if (card.classList.contains('theme-aurora')) drawAurora(ctx, w, h);
-  }
-  const canvases = [...document.querySelectorAll('.theme-canvas')];
-  const redraw = () => canvases.forEach(drawCard);
-  redraw();
-  if ('ResizeObserver' in window) { const observer = new ResizeObserver(redraw); canvases.forEach(canvas => observer.observe(canvas.parentElement)); }
-  else window.addEventListener('resize', redraw);
-  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', redraw);
 })();
-
-/* Particle motion follows the App's SpriteKit presets, scaled for carousel cards. */
-(function initCardEffects() {
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const canvases = [...document.querySelectorAll('.particle-canvas')];
-  const states = canvases.map(canvas => ({ canvas, kind: canvas.parentElement.dataset.effect, particles: [], lastSpawn: 0, width: 0, height: 0 }));
-  function resize(state) {
-    const rect = state.canvas.parentElement.getBoundingClientRect();
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    state.width = rect.width; state.height = rect.height;
-    state.canvas.width = Math.round(rect.width * dpr); state.canvas.height = Math.round(rect.height * dpr);
-    state.ctx = state.canvas.getContext('2d');
-    state.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (state.kind === 'stars') {
-      state.particles = [];
-      const layers = [[70,1.5,.6,1.8],[35,3,.85,1.2],[15,5,1,.7]];
-      const areaScale = Math.min(1, Math.max(.6, state.width * state.height / (390 * 844)));
-      layers.forEach(([count,size,alpha,duration], layer) => {
-        count = Math.max(3, Math.round(count * areaScale));
-        for (let i = 0; i < count; i++) {
-          const seed = i + layer * 100;
-          state.particles.push({ x: (Math.sin(seed * 7.3) + 1) / 2 * state.width, y: (Math.cos(seed * 3.7) + 1) / 2 * state.height, size, alpha, duration, phase: i * .15 });
-        }
-      });
-    }
-  }
-  states.forEach(resize);
-  if ('ResizeObserver' in window) { const observer = new ResizeObserver(() => states.forEach(resize)); states.forEach(state => observer.observe(state.canvas.parentElement)); }
-  else window.addEventListener('resize', () => states.forEach(resize));
-  function spawn(state) {
-    const w = state.width, h = state.height;
-    if (state.kind === 'rain') {
-      const scale = Math.min(1, w / 390);
-      const speed = (520 + (Math.random() - .5) * 160) * scale;
-      const life = 1.8 + (Math.random() - .5) * .8;
-      state.particles.push({ x: Math.random() * w * 1.2 - w * .1, y: -16, vx: -Math.sin(.18) * speed, vy: Math.cos(.18) * speed, gravity: 200 * scale, life, max: life, alpha: .55 + (Math.random() - .5) * .3, size: 14 * scale, lineWidth: 1.2 * scale });
-    }
-    if (state.kind === 'snow') state.particles.push({ x: Math.random() * w * 1.3 - w * .15, y: -10, vx: (Math.random() - .5) * 18, vy: 38 + Math.random() * 40, life: 7, max: 7, size: Math.random() < .18 ? 10 : 6, phase: Math.random() * 6.28 });
-    if (state.kind === 'hearts') state.particles.push({ x: w * (.1 + Math.random() * .8), y: h + 20, vx: (Math.random() - .5) * 12, vy: -(h + 80) / (4 + Math.random() * 3.5), life: 7.5, max: 7.5, size: 12 + Math.random() * 24, phase: Math.random() * 6.28 });
-  }
-  function heart(ctx, x, y, size) {
-    ctx.beginPath(); ctx.moveTo(x, y + size * .16);
-    ctx.bezierCurveTo(x + size * .46, y - size * .34, x + size * .63, y + size * .2, x, y + size * .48);
-    ctx.bezierCurveTo(x - size * .63, y + size * .2, x - size * .46, y - size * .34, x, y + size * .16);
-    ctx.fill();
-  }
-  let previous = performance.now();
-  function tick(now) {
-    const dt = Math.min((now - previous) / 1000, .05); previous = now;
-    states.forEach(state => {
-      const { ctx, width: w, height: h } = state;
-      ctx.clearRect(0, 0, w, h);
-      if (state.kind === 'stars') {
-        state.particles.forEach(p => {
-          const pulse = (Math.sin(now / 1000 * Math.PI * 2 / p.duration + p.phase) + 1) / 2;
-          ctx.globalAlpha = .05 + pulse * (p.alpha - .05);
-          const radius = p.size / 2;
-          const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius);
-          glow.addColorStop(0, '#fff'); glow.addColorStop(.4, '#ffffff80'); glow.addColorStop(1, '#ffffff00');
-          ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y, radius, 0, Math.PI * 2); ctx.fill();
-        });
-      } else {
-        const rate = state.kind === 'rain' ? 80 * Math.min(1, w * h / (390 * 844)) : state.kind === 'snow' ? 8 : .75;
-        if (!reduceMotion) { state.lastSpawn += dt * rate; while (state.lastSpawn >= 1) { spawn(state); state.lastSpawn -= 1; } }
-        state.particles = state.particles.filter(p => p.life > 0 && p.y < h + 30 && p.y > -50);
-        state.particles.forEach(p => {
-          if (!reduceMotion) { p.life -= dt; p.y += p.vy * dt; p.x += p.vx * dt; if (p.gravity) p.vy += p.gravity * dt; }
-          if (state.kind === 'rain') {
-            ctx.globalAlpha = Math.max(0, Math.min(1, p.alpha - (p.max - p.life) * .3)); ctx.strokeStyle = '#fff'; ctx.lineWidth = p.lineWidth;
-            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 2.5, p.y + p.size); ctx.stroke();
-          } else if (state.kind === 'snow') {
-            const x = p.x + Math.sin(now / 900 + p.phase) * 5;
-            ctx.globalAlpha = Math.min(.75, p.life / p.max * .75);
-            const glow = ctx.createRadialGradient(x, p.y, 0, x, p.y, p.size / 2);
-            glow.addColorStop(.3, '#fff'); glow.addColorStop(1, '#ffffff00'); ctx.fillStyle = glow;
-            ctx.beginPath(); ctx.arc(x, p.y, p.size / 2, 0, Math.PI * 2); ctx.fill();
-          } else {
-            ctx.globalAlpha = Math.min(.78, p.life / 1.8); ctx.fillStyle = '#ff738c';
-            heart(ctx, p.x + Math.sin(now / 700 + p.phase) * 12, p.y, p.size);
-          }
-        });
-      }
-      ctx.globalAlpha = 1;
-    });
-    if (!reduceMotion) requestAnimationFrame(tick);
-  }
-  if (reduceMotion) { states.forEach(state => { for (let i = 0; i < 12; i++) { spawn(state); const p = state.particles[i]; if (p) p.y = Math.random() * state.height; } }); }
-  requestAnimationFrame(tick);
-})();
-
-/* Match the original Plum + Violet Lightning shake on every theme card. */
-document.querySelectorAll('.swiper-slide:not(.prompter-app-slide) > *').forEach(card => {
-  card.addEventListener('click', () => {
-    card.classList.remove('shake');
-    void card.offsetWidth;
-    card.classList.add('shake');
-  });
-  card.addEventListener('animationend', event => {
-    if (event.animationName === 'bangClockShake') card.classList.remove('shake');
-  });
-});
