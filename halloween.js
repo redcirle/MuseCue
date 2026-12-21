@@ -1,33 +1,18 @@
 /* Canvas 2D adaptation of LEDHalloweenBackdrops.swift: three effects, three palettes. */
-(() => {
-  const card = document.getElementById('halloween-card');
-  const canvas = document.getElementById('halloween-canvas');
-  if (!card || !canvas) return;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-
+window.MuseCueHalloween = (() => {
   const palettes = [
     { name: 'pumpkin', bg: 0x150b20, fg: 0xff7a1a, fg2: 0xf4ebd9, acc: 0x8a5cd6 },
     { name: 'slime', bg: 0x08120a, fg: 0x8be04e, fg2: 0xf4ebd9, acc: 0xff7a1a },
     { name: 'blood', bg: 0x1a0508, fg: 0xe8352b, fg2: 0xf4ebd9, acc: 0xffb347 }
   ];
   const effects = ['floating', 'candy', 'runes'];
-  const effect = effects[Math.floor(Math.random() * effects.length)];
-  const theme = palettes[Math.floor(Math.random() * palettes.length)];
-  const seed = (Math.random() * 0xffffffff) >>> 0;
+  function create(canvas, effect, palette, seed) {
+  const ctx = canvas.getContext('2d');
+  const theme = palettes.find(item => item.name === palette) || palettes[0];
   const tau = Math.PI * 2;
   // Same glyph filter as the Swift source, checked against the bundled EB Garamond file.
   const glyphs = Array.from('ΓΔΘΛΞΠΣΦΨΩαβγδζθλμξπσφψωЖЗИЛПФЦЧШЩЮЯжзлфцчшщюя∑∆∇∫≈≠∞√∂∏');
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let w = 1, h = 1, dpr = 1, visible = true;
-  const started = performance.now();
-  let lastFrame = -Infinity;
-
-  card.dataset.halloweenEffect = effect;
-  card.dataset.halloweenPalette = theme.name;
-  card.style.backgroundColor = hex(theme.bg);
-  card.style.setProperty('--halloween-title', hex(theme.fg2));
-  card.style.setProperty('--halloween-glow', hex(theme.fg));
+  let w = 1, h = 1, dpr = 1;
 
   function hex(n) { return '#' + n.toString(16).padStart(6, '0'); }
   function rgb(n) { return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
@@ -230,13 +215,11 @@
       }
     }
   }
-  function resize() {
-    const rect=card.getBoundingClientRect();
-    w=Math.max(1,rect.width); h=Math.max(1,rect.height);
-    dpr=Math.min(devicePixelRatio||1,2);
+  function resize(width, height, pixelRatio) {
+    w=Math.max(1,width); h=Math.max(1,height);
+    dpr=Math.min(pixelRatio||1,2);
     canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    draw((performance.now()-started)/1000);
   }
   function draw(t) {
     ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -246,23 +229,7 @@
     else if (effect==='candy') candy(t,u);
     else runes(t,u);
   }
-  function frame(now) {
-    if (visible && !document.hidden && now-lastFrame>=1000/30) {
-      draw(reduceMotion?0:(now-started)/1000);
-      lastFrame=now;
-    }
-    if (!reduceMotion) requestAnimationFrame(frame);
+  return { resize, draw, background: hex(theme.bg), accent: hex(theme.fg), title: hex(theme.fg2) };
   }
-  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(card);
-  else window.addEventListener('resize',resize);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(entries => { visible=entries[0].isIntersecting; },{rootMargin:'100px'}).observe(card);
-  }
-  resize();
-  if (document.fonts) {
-    document.fonts.load('16px "EB Garamond Halloween"').then(() => {
-      if (effect === 'runes') draw(reduceMotion ? 0 : (performance.now()-started)/1000);
-    });
-  }
-  if (!reduceMotion) requestAnimationFrame(frame);
+  return { create, effects, palettes: palettes.map(item => item.name) };
 })();

@@ -81,14 +81,18 @@ const translations = {
   }
 };
 
-for (const language of Object.keys(translations)) Object.assign(translations[language], MuseCueFeatureCopy[language]);
+if (typeof MuseCueFeatureCopy !== "undefined") {
+  for (const language of Object.keys(translations)) Object.assign(translations[language], MuseCueFeatureCopy[language]);
+}
 
 const effectDefs = [
   {season:"halloween",key:"floating"}, {season:"halloween",key:"candy"}, {season:"halloween",key:"runes"},
   {season:"christmas",key:0}, {season:"christmas",key:1}, {season:"christmas",key:2}
 ];
-const halloweenPalettes = MuseCueHalloween.palettes;
-const christmasPalettes = MuseCueChristmas.palettes;
+const halloweenApi = typeof MuseCueHalloween === "undefined" ? null : MuseCueHalloween;
+const christmasApi = typeof MuseCueChristmas === "undefined" ? null : MuseCueChristmas;
+const halloweenPalettes = halloweenApi?.palettes || ["pumpkin"];
+const christmasPalettes = christmasApi?.palettes || ["eve"];
 const paletteForEffect = effectDefs.map(effect => {
   const list = effect.season === "halloween" ? halloweenPalettes : christmasPalettes;
   return list[Math.floor(Math.random() * list.length)];
@@ -118,7 +122,7 @@ function applyLocale() {
   document.querySelector('meta[name="description"]').content = copy.description;
   document.querySelector('meta[property="og:title"]').content = copy.title;
   document.getElementById("language-select").value = locale;
-  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = copy[el.dataset.i18n]; });
+  document.querySelectorAll("[data-i18n]").forEach(el => { if (copy[el.dataset.i18n]) el.textContent = copy[el.dataset.i18n]; });
   const tagline = document.getElementById("tagline");
   tagline.dataset.fullText = copy.tagline;
   tagline.setAttribute("aria-label", copy.tagline);
@@ -154,7 +158,7 @@ function renderEffectCopy() {
   document.getElementById("effect-deck").textContent = deck;
   document.getElementById("effect-detail").textContent = detail;
   document.getElementById("stage-effect-name").textContent = name;
-  document.getElementById("palette-name").textContent = "· " + copy.palettes[paletteForEffect[activeEffect]];
+  document.getElementById("palette-name").textContent = copy.palettes[paletteForEffect[activeEffect]] ? "· " + copy.palettes[paletteForEffect[activeEffect]] : "";
   document.getElementById("effect-canvas").setAttribute("aria-label", name);
   document.getElementById("effect-progress-bar").style.transform = "translateX(" + activeEffect * 100 + "%)";
   [...tabs.children].forEach((button,index) => button.setAttribute("aria-selected", index === activeEffect ? "true" : "false"));
@@ -170,11 +174,13 @@ function selectEffect(index) {
   activeEffect = (index + effectDefs.length) % effectDefs.length;
   const def = effectDefs[activeEffect];
   const palette = paletteForEffect[activeEffect];
-  renderer = def.season === "halloween"
-    ? MuseCueHalloween.create(canvas, def.key, palette, (Math.random() * 0xffffffff) >>> 0)
-    : MuseCueChristmas.create(canvas, def.key, palette);
+  const api = def.season === "halloween" ? halloweenApi : christmasApi;
+  renderer = api ? (def.season === "halloween"
+    ? api.create(canvas, def.key, palette, (Math.random() * 0xffffffff) >>> 0)
+    : api.create(canvas, def.key, palette)) : null;
   effectStarted = performance.now();
-  stage.style.background = renderer.background;
+  stage.style.background = renderer?.background || "#160c1e";
+  stage.classList.toggle("effect-unavailable", !renderer);
   renderEffectCopy();
   resizeEffect();
   if (!reduceMotion) effectAutoTimer = setTimeout(() => {
@@ -198,7 +204,7 @@ else window.addEventListener("resize", resizeEffect);
 if ("IntersectionObserver" in window) new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }, {rootMargin:"120px"}).observe(stage);
 function effectFrame(now) {
   if (visible && !document.hidden && now - lastDraw > 1000 / 30) {
-    renderer.draw((now - effectStarted) / 1000);
+    renderer?.draw((now - effectStarted) / 1000);
     lastDraw = now;
   }
   if (!reduceMotion) requestAnimationFrame(effectFrame);
@@ -235,6 +241,8 @@ document.getElementById("resonance-button").addEventListener("click", () => { au
   const cv = document.getElementById("neon-title");
   const ctx = cv.getContext("2d");
   if (!ctx) return;
+  cv.classList.add("is-ready");
+  document.getElementById("hero-title").classList.add("sr-only");
   const word = "MuseCue";
   const glowColor = "#ffb4ae";
   let W = 1, H = 1, dpr = 1, fontSize = 100, positions = [], start = performance.now();

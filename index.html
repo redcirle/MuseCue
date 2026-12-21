@@ -21,25 +21,25 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0b13">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MuseCue","alternateName":["小丑猫提词板","小丑貓提詞板","小丑猫プロンプター"],"applicationCategory":"UtilitiesApplication","operatingSystem":"iOS","url":"https://musecue.vip/","image":"https://musecue.vip/images/icon-iOS.png","downloadUrl":"https://apps.apple.com/cn/app/%E5%B0%8F%E4%B8%91%E7%8C%AB%E6%8F%90%E8%AF%8D%E6%9D%BF/id6811907182","description":"An iPhone teleprompter with LRC lyrics, four scrolling modes, animated backgrounds, and shareable cue boards."}</script>
-<link rel="stylesheet" href="style.css?v=53">
+<link rel="stylesheet" href="style.css?v=55">
 <script src="halloween.js?v=3" defer></script>
 <script src="christmas.js?v=1" defer></script>
 <script src="features.js?v=2" defer></script>
-<script src="script.js?v=53" defer></script>
+<script src="script.js?v=54" defer></script>
 </head>
 <body>
 <header class="site-header">
   <a class="brand" href="#top" aria-label="MuseCue home"><img class="brand-icon" src="images/icon-iOS.png" alt=""><span data-i18n="appName">MuseCue</span></a>
-  <nav class="header-nav" aria-label="Main navigation"><a href="#about" data-i18n="navAbout">About</a><a href="#effects" data-i18n="navEffects">Effects</a><a class="nav-download app-store-badge" href="https://apps.apple.com/cn/app/%E5%B0%8F%E4%B8%91%E7%8C%AB%E6%8F%90%E8%AF%8D%E6%9D%BF/id6811907182" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><img src="images/Download.png" alt="Download on the App Store"></a></nav>
+  <nav class="header-nav" aria-label="Main navigation"><a href="#about" data-i18n="navAbout">About</a><a href="#effects" data-i18n="navEffects">Effects</a></nav>
   <label class="language-control"><span class="sr-only">Language</span><select id="language-select" aria-label="Language"><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option></select></label>
 </header>
 <main id="top">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-ambient" aria-hidden="true"></div>
     <p class="eyebrow" data-i18n="heroEyebrow">WORDS, IN THEIR OWN LIGHT</p>
-    <h1 id="hero-title" class="sr-only">MuseCue</h1>
+    <h1 id="hero-title" class="hero-title-fallback">MuseCue</h1>
     <canvas id="neon-title" aria-hidden="true"></canvas>
-    <p class="tagline" id="tagline" data-full-text="This Cue, made out of a wild thought, arrives for you." aria-label="This Cue, made out of a wild thought, arrives for you."><span id="tagline-text" aria-hidden="true"></span></p>
+    <p class="tagline" id="tagline" data-full-text="This Cue, made out of a wild thought, arrives for you." aria-label="This Cue, made out of a wild thought, arrives for you."><span id="tagline-text" aria-hidden="true">This Cue, made out of a wild thought, arrives for you.</span></p>
     <div class="hero-actions"><a class="button-primary" href="https://apps.apple.com/cn/app/%E5%B0%8F%E4%B8%91%E7%8C%AB%E6%8F%90%E8%AF%8D%E6%9D%BF/id6811907182" target="_blank" rel="noopener noreferrer"><span data-i18n="downloadApp">Download on the App Store</span><span aria-hidden="true">↗</span></a><a class="button-secondary" href="#effects"><span data-i18n="exploreEffects">Explore effects</span><span aria-hidden="true">↓</span></a><button class="resonance-button" type="button" id="resonance-button">This Cue <span aria-hidden="true">♫</span></button></div>
     <p class="hero-footnote" data-i18n="heroFootnote">Your On-Camera Teleprompter</p>
   </section>
