@@ -3,7 +3,7 @@ const translations = {
     title: "MuseCue Teleprompter | Little Jester Cat", description: "MuseCue is a teleprompter with expressive animated backgrounds. Explore three Halloween and three Christmas effects, then make every cue your own.",
     navAbout:"About",navEffects:"Effects",download:"Download",heroEyebrow:"WORDS, IN THEIR OWN LIGHT",tagline:"This Cue, made out of a wild thought, arrives for you.",downloadApp:"Download on the App Store",exploreEffects:"Explore effects",heroFootnote:"A teleprompter with a little more imagination.",
     introKicker:"MEET MUSECUE / 01",introTitle:"Keep your words in sight. Speak with confidence on camera.",introBody:"Keep your script near your eyeline and move through it at your own pace. Stay with your message when you speak live or record.",factOne:"Teleprompter for iPhone",factTwo:"Animated theme backgrounds",factThree:"Made for your moment",
-    effectsKicker:"THE SCENE GALLERY / 02",effectsTitle:"Holiday scenes, tucked into the Fantastic Suitcase.",effectsLead:"Three Halloween worlds and three Christmas worlds, drawn live from the App's animation code. Each visit reveals fresh colors.",stageLabel:"APP LIVE PREVIEW",livePreview:"LIVE PREVIEW",chooseScene:"CHOOSE A SCENE",halloweenSeason:"HALLOWEEN / 2026",christmasSeason:"CHRISTMAS / 2026",previous:"Previous effect",next:"Next effect",
+    effectsKicker:"THE SCENE GALLERY / 02",effectsTitle:"Holiday scenes, tucked into the Fantastic Suitcase.",effectsLead:"Three Halloween scenes and three Christmas scenes bring the holidays to life. Discover a new mix of colors each time you visit.",stageLabel:"APP LIVE PREVIEW",livePreview:"LIVE PREVIEW",chooseScene:"CHOOSE A SCENE",halloweenSeason:"HALLOWEEN / 2026",christmasSeason:"CHRISTMAS / 2026",previous:"Previous effect",next:"Next effect",
     closingKicker:"YOUR NEXT CUE / 03",closingTitle:"Ready when your words are.",footerKicker:"MORE SIGNALS",footerTitle:"Stay in the story.",footerNote:"A wild thought, made visible.",
     palettes:{pumpkin:"Pumpkin Night",slime:"Slime Night",blood:"Blood Moon",eve:"Christmas Eve",classic:"Red & Green",warm:"Warm Red",frost:"Frost Blue"},
     effects:[
@@ -19,7 +19,7 @@ const translations = {
     title:"小丑猫プロンプター | MuseCue",description:"MuseCueの小丑猫プロンプター。ハロウィン3種とクリスマス3種のアニメーション背景を体験できます。",
     navAbout:"アプリについて",navEffects:"エフェクト",download:"ダウンロード",heroEyebrow:"言葉に、光を。",tagline:"ひらめきから生まれた、このキューをあなたへ。",downloadApp:"App Storeでダウンロード",exploreEffects:"エフェクトを見る",heroFootnote:"想像力を添えたテレプロンプター。",
     introKicker:"MUSECUEについて / 01",introTitle:"伝えたい言葉を目線の先に。カメラの前でも、自然に話そう。",introBody:"原稿を目線の近くに表示し、自分のペースで進められます。撮影中もライブ中も、言葉に詰まりにくく。",factOne:"iPhone用プロンプター",factTwo:"動くテーマ背景",factThree:"あなたの瞬間のために",
-    effectsKicker:"シーンギャラリー / 02",effectsTitle:"季節限定のシーンを、ファンタスティック・スーツケースに。",effectsLead:"ハロウィン3種とクリスマス3種。アプリのアニメーションコードを使ったライブプレビューです。訪れるたびに色が変わります。",stageLabel:"アプリのライブプレビュー",livePreview:"ライブプレビュー",chooseScene:"シーンを選ぶ",halloweenSeason:"ハロウィン / 2026",christmasSeason:"クリスマス / 2026",previous:"前のエフェクト",next:"次のエフェクト",
+    effectsKicker:"シーンギャラリー / 02",effectsTitle:"季節限定のシーンを、ファンタスティック・スーツケースに。",effectsLead:"ハロウィン3種とクリスマス3種の背景で、季節の気分を楽しもう。訪れるたびに新しい色合いと出会えます。",stageLabel:"アプリのライブプレビュー",livePreview:"ライブプレビュー",chooseScene:"シーンを選ぶ",halloweenSeason:"ハロウィン / 2026",christmasSeason:"クリスマス / 2026",previous:"前のエフェクト",next:"次のエフェクト",
     closingKicker:"次のキュー / 03",closingTitle:"あなたの言葉を、待っています。",footerKicker:"さらに見る",footerTitle:"この先も、いっしょに。",footerNote:"ひらめきを、目に見える形に。",
     palettes:{pumpkin:"パンプキンナイト",slime:"スライムナイト",blood:"ブラッドムーン",eve:"クリスマスイブ",classic:"赤と緑",warm:"ウォームレッド",frost:"フロストブルー"},
     effects:[
@@ -35,7 +35,7 @@ const translations = {
     title:"MuseCue 텔레프롬프터",description:"MuseCue 텔레프롬프터에서 할로윈 3종과 크리스마스 3종의 움직이는 배경을 만나보세요.",
     navAbout:"앱 소개",navEffects:"효과",download:"다운로드",heroEyebrow:"당신의 말에 빛을",tagline:"작은 상상에서 태어난 이 큐가 당신에게 닿습니다.",downloadApp:"App Store에서 다운로드",exploreEffects:"효과 둘러보기",heroFootnote:"상상력을 더한 텔레프롬프터.",
     introKicker:"MUSECUE 소개 / 01",introTitle:"할 말을 시선 가까이에. 카메라 앞에서도 막힘없이.",introBody:"대본을 시선 가까이에 띄우고 내 속도에 맞춰 읽으세요. 라이브와 촬영 중에도 말의 흐름을 이어갈 수 있습니다.",factOne:"iPhone 텔레프롬프터",factTwo:"움직이는 테마 배경",factThree:"당신의 순간을 위해",
-    effectsKicker:"장면 갤러리 / 02",effectsTitle:"시즌 한정 장면을 판타스틱 수트케이스에 담았어요.",effectsLead:"할로윈 3종과 크리스마스 3종을 앱의 애니메이션 코드로 실시간 그립니다. 방문할 때마다 새로운 색을 만납니다.",stageLabel:"앱 실시간 미리보기",livePreview:"실시간 미리보기",chooseScene:"장면 선택",halloweenSeason:"할로윈 / 2026",christmasSeason:"크리스마스 / 2026",previous:"이전 효과",next:"다음 효과",
+    effectsKicker:"장면 갤러리 / 02",effectsTitle:"시즌 한정 장면을 판타스틱 수트케이스에 담았어요.",effectsLead:"할로윈 3종과 크리스마스 3종의 배경으로 특별한 계절을 만나 보세요. 방문할 때마다 새로운 색 조합이 펼쳐집니다.",stageLabel:"앱 실시간 미리보기",livePreview:"실시간 미리보기",chooseScene:"장면 선택",halloweenSeason:"할로윈 / 2026",christmasSeason:"크리스마스 / 2026",previous:"이전 효과",next:"다음 효과",
     closingKicker:"다음 큐 / 03",closingTitle:"당신의 말을 기다리고 있어요.",footerKicker:"더 많은 소식",footerTitle:"이야기를 이어가요.",footerNote:"상상을 눈앞의 장면으로.",
     palettes:{pumpkin:"호박의 밤",slime:"슬라임의 밤",blood:"블러드 문",eve:"크리스마스이브",classic:"빨강과 초록",warm:"따뜻한 빨강",frost:"서리빛 파랑"},
     effects:[
@@ -51,7 +51,7 @@ const translations = {
     title:"小丑猫提词板 | MuseCue",description:"小丑猫提词板 MuseCue：探索 3 种万圣节和 3 种圣诞节动态主题背景，让每一次表达都有自己的舞台。",
     navAbout:"了解 App",navEffects:"背景动效",download:"下载",heroEyebrow:"让每句话，自带光芒",tagline:"This Cue, made out of a wild thought, arrives for you.",downloadApp:"前往 App Store 下载",exploreEffects:"探索动效",heroFootnote:"一款带着想象力的提词板。",
     introKicker:"认识 MUSECUE / 01",introTitle:"让台词跟随目光，\n镜头前，\n告别忘词卡壳。",introBody:"把想说的话放在视线附近，按自己的节奏向前。直播口播或视频录制时，都能更从容地接上下一句。",factOne:"iPhone 提词器",factTwo:"动态主题背景",factThree:"为你的每次表达而生",
-    effectsKicker:"主题背景展厅 / 02",effectsTitle:"节日限定场景，收纳在神奇手提箱。",effectsLead:"三种万圣节、三种圣诞节背景。直接以 App 的动效代码实时绘制，每次访问都随机呈现不同配色。",stageLabel:"APP 实时预览",livePreview:"实时预览",chooseScene:"选择场景",halloweenSeason:"万圣节 / 2026",christmasSeason:"圣诞节 / 2026",previous:"上一个动效",next:"下一个动效",
+    effectsKicker:"主题背景展厅 / 02",effectsTitle:"节日限定场景，收纳在神奇手提箱。",effectsLead:"三种万圣节、三种圣诞节主题背景，带你走进不同的节日氛围。每次访问，都有新的配色惊喜。",stageLabel:"APP 实时预览",livePreview:"实时预览",chooseScene:"选择场景",halloweenSeason:"万圣节 / 2026",christmasSeason:"圣诞节 / 2026",previous:"上一个动效",next:"下一个动效",
     closingKicker:"下一句台词 / 03",closingTitle:"准备好，让你的文字登场。",footerKicker:"更多入口",footerTitle:"继续关注我们。",footerNote:"让灵感，被看见。",
     palettes:{pumpkin:"南瓜夜",slime:"毒绿夜",blood:"血月夜",eve:"平安夜",classic:"红绿经典",warm:"暖红",frost:"冰蓝"},
     effects:[
@@ -67,7 +67,7 @@ const translations = {
     title:"小丑貓提詞板 | MuseCue",description:"小丑貓提詞板 MuseCue：探索 3 種萬聖節和 3 種聖誕節動態主題背景，讓每次表達都有自己的舞台。",
     navAbout:"了解 App",navEffects:"背景動效",download:"下載",heroEyebrow:"讓每句話，自帶光芒",tagline:"This Cue, made out of a wild thought, arrives for you.",downloadApp:"前往 App Store 下載",exploreEffects:"探索動效",heroFootnote:"一款帶著想像力的提詞板。",
     introKicker:"認識 MUSECUE / 01",introTitle:"讓台詞跟隨目光，\n鏡頭前，\n告別忘詞卡殼。",introBody:"把想說的話放在視線附近，依自己的節奏向前。直播口播或影片錄製時，都能更從容地接上下一句。",factOne:"iPhone 提詞器",factTwo:"動態主題背景",factThree:"為你的每次表達而生",
-    effectsKicker:"主題背景展廳 / 02",effectsTitle:"節日限定場景，收納在神奇手提箱。",effectsLead:"三種萬聖節、三種聖誕節背景。直接以 App 的動效程式碼即時繪製，每次造訪都隨機呈現不同配色。",stageLabel:"APP 即時預覽",livePreview:"即時預覽",chooseScene:"選擇場景",halloweenSeason:"萬聖節 / 2026",christmasSeason:"聖誕節 / 2026",previous:"上一個動效",next:"下一個動效",
+    effectsKicker:"主題背景展廳 / 02",effectsTitle:"節日限定場景，收納在神奇手提箱。",effectsLead:"三種萬聖節、三種聖誕節主題背景，帶你走進不同的節日氛圍。每次造訪，都有新的配色驚喜。",stageLabel:"APP 即時預覽",livePreview:"即時預覽",chooseScene:"選擇場景",halloweenSeason:"萬聖節 / 2026",christmasSeason:"聖誕節 / 2026",previous:"上一個動效",next:"下一個動效",
     closingKicker:"下一句台詞 / 03",closingTitle:"準備好，讓你的文字登場。",footerKicker:"更多入口",footerTitle:"繼續關注我們。",footerNote:"讓靈感，被看見。",
     palettes:{pumpkin:"南瓜夜",slime:"毒綠夜",blood:"血月夜",eve:"平安夜",classic:"紅綠經典",warm:"暖紅",frost:"冰藍"},
     effects:[
